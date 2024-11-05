@@ -46,13 +46,13 @@ public class TopicCategoryServiceImpl extends ServiceImpl<TopicCategoryDao, Topi
     }
 
     @Override
-    public boolean deleteById(Long id) {
-        return this.topicCategoryDao.deleteById(id)>0;
+    public int deleteById(TopicCategory topicCategory) {
+        return topicCategoryDao.update(topicCategory);
     }
 
     @Override
     public int update(TopicCategory topicCategory) {
-        return this.topicCategoryDao.updateById(topicCategory);
+        return this.topicCategoryDao.update(topicCategory);
     }
 
     @Override
