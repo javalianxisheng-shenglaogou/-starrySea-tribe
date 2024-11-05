@@ -18,8 +18,6 @@ public interface TopicCategoryDao extends BaseMapper<TopicCategory> {
     List<TopicCategory> queryCategory(TopicCategory topicCategory);
 
     Integer queryTopicCount(Long id);
-
-    int update(TopicCategory topicCategory);
 }
 
 

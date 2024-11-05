@@ -26,12 +26,12 @@ public interface TopicCategoryDomainService extends IService<TopicCategory> {
     /**
      * 删除分类
      */
-    Boolean delete(TopicCategoryBO topicCategoryBO);
+    boolean deleteById(TopicCategoryBO topicCategoryBO);
 
     /**
      * 更新分类
      */
-    Boolean update(TopicCategoryBO topicCategoryBO);
+    boolean update(TopicCategoryBO topicCategoryBO);
 
     /**
      * 查询分类大类及标签

@@ -29,6 +29,12 @@ public class TopicCategoryController {
 
     @Resource
     private TopicCategoryDomainService topicCategoryDomainService;
+
+    @GetMapping("/test")
+    public String query(){
+        return "HELLO";
+    }
+
     /**
      * 新增分类
      *
@@ -74,53 +80,6 @@ public class TopicCategoryController {
         }catch (Exception e){
             log.error("TopicCategoryController.queryTopicCategory.error:{}", e.getMessage(), e);
             return Result.fail("查询失败");
-        }
-    }
-
-    @PostMapping("/querySecondTopicCategory")
-    public Result<List<TopicCategoryDTO>> querySecondTopicCategory(@RequestBody TopicCategoryDTO topicCategoryDTO){
-        try {
-            if (log.isInfoEnabled()) {
-                log.info("TopicCategoryController.queryTopicCategory.dto:{}", JSON.toJSONString(topicCategoryDTO));
-            }
-            TopicCategoryBO topicCategoryBO = TopicCategoryDTOConverter.INSTANCE.convertToCategoryBO(topicCategoryDTO);
-            List<TopicCategoryBO> topicCategoryBOList = topicCategoryDomainService.queryList(topicCategoryBO);
-            List<TopicCategoryDTO> topicCategoryDTOList = TopicCategoryDTOConverter.INSTANCE.convertToCategoryListDTO(topicCategoryBOList);
-            return Result.ok(topicCategoryDTOList);
-        }catch (Exception e){
-            log.error("TopicCategoryController.queryTopicCategory.error:{}", e.getMessage(), e);
-            return Result.fail("查询失败");
-        }
-    }
-
-
-    @PostMapping("/updateTopicCategory")
-    public Result<Boolean> updateTopicCategory(@RequestBody TopicCategoryDTO topicCategoryDTO){
-        try {
-            if (log.isInfoEnabled()) {
-                log.info("TopicCategoryController.updateTopicCategory.dto:{}", JSON.toJSONString(topicCategoryDTO));
-            }
-            TopicCategoryBO topicCategoryBO = TopicCategoryDTOConverter.INSTANCE.convertToCategoryBO(topicCategoryDTO);
-            boolean update = topicCategoryDomainService.update(topicCategoryBO);
-            return Result.ok(update);
-        }catch (Exception e){
-            log.error("TopicCategoryController.updateTopicCategory.error:{}", e.getMessage(), e);
-            return Result.fail("更新失败");
-        }
-    }
-
-    @PostMapping("/deleteTopicCategory")
-    public Result<Boolean> deleteTopicCategory(@RequestBody TopicCategoryDTO topicCategoryDTO){
-        try {
-            if (log.isInfoEnabled()) {
-                log.info("TopicCategoryController.updateTopicCategory.dto:{}", JSON.toJSONString(topicCategoryDTO));
-            }
-            TopicCategoryBO topicCategoryBO = TopicCategoryDTOConverter.INSTANCE.convertToCategoryBO(topicCategoryDTO);
-            boolean delete = topicCategoryDomainService.delete(topicCategoryBO);
-            return Result.ok(delete);
-        }catch (Exception e){
-            log.error("TopicCategoryController.deleteTopicCategory.error:{}", e.getMessage(), e);
-            return Result.fail("删除失败");
         }
     }
 }
