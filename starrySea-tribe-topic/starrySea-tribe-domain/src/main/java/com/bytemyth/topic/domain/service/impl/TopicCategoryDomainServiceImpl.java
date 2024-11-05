@@ -51,13 +51,18 @@ public class TopicCategoryDomainServiceImpl extends ServiceImpl<TopicCategoryDao
     }
 
     @Override
-    public boolean deleteById(TopicCategoryBO topicCategoryBO) {
-        return false;
+    public Boolean delete(TopicCategoryBO topicCategoryBO) {
+        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE
+                .convertToCategory(topicCategoryBO);
+        topicCategory.setIsDeleted(IsDeletedStateEnum.DELETED.getCode());
+        int delete = topicCategoryService.update(topicCategory);
+        return delete>0;
     }
 
     @Override
-    public boolean update(TopicCategoryBO topicCategoryBO) {
-        return false;
+    public Boolean update(TopicCategoryBO topicCategoryBO) {
+        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertToCategory(topicCategoryBO);
+        return this.topicCategoryService.update(topicCategory)>0;
     }
 
     @Override
