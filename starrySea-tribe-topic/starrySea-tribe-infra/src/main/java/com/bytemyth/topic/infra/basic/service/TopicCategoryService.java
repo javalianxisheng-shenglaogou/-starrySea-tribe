@@ -32,7 +32,7 @@ public interface TopicCategoryService extends IService<TopicCategory> {
      * @return 实例对象
      */
 
-    int deleteById(TopicCategory topicCategory);
+    boolean deleteById(Long id);
 
     int update(TopicCategory topicCategory);
 

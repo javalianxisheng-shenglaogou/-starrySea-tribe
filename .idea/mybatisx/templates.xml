@@ -61,6 +61,7 @@
                 </ModuleInfoGo>
               </list>
             </option>
+            <option name="needToStringHashcodeEquals" value="true" />
             <option name="needsComment" value="true" />
             <option name="needsModel" value="true" />
             <option name="relativePackage" value="domain" />
@@ -68,13 +69,12 @@
             <option name="tableUIInfoList">
               <list>
                 <TableUIInfo>
-                  <option name="className" value="TopicLabel" />
-                  <option name="tableName" value="topic_label" />
+                  <option name="className" value="TopicCategory" />
+                  <option name="tableName" value="topic_category" />
                 </TableUIInfo>
               </list>
             </option>
             <option name="templatesName" value="mybatis-plus3" />
-            <option name="useActualColumnAnnotationInject" value="true" />
             <option name="useLombokPlugin" value="true" />
           </GenerateConfig>
         </option>
