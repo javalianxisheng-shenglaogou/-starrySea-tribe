@@ -3,12 +3,13 @@ server:
 spring:
   datasource:
     username: admin
-    password: 123456
+    password: KXeXPHYH/dx+yN3xOTfwvKkBK1u9GbCFTnrygnD7tHgjkaizJtdUVgDgj18CqdRCdL9mEZfCP7bvSQ9vJOLEYQ==
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://112.124.50.6:3306/starrySea?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false
     type: com.alibaba.druid.pool.DruidDataSource
     druid:
       initial-size: 20
+      connectionProperties: config.decrypt=true;config.decrypt.key=${privateKey};
       min-idle: 20
       max-active: 100
       max-wait: 60000
@@ -26,3 +27,5 @@ spring:
           enabled: true
         config:
           enabled: true
+
+privateKey: MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAJTiYFxIdQgTbUKUXKV/rxgjNCgyPP1QyDaNGPylzs60NL3tXtIaq6kCI3KUY3ZHRO7SOIZ1kur20kFxfmWUYDECAwEAAQ==

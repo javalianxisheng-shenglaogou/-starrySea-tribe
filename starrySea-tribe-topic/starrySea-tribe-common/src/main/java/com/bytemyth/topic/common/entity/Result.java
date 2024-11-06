@@ -1,12 +1,14 @@
 package com.bytemyth.topic.common.entity;
 
+
 import com.bytemyth.topic.common.enums.ResultCodeEnum;
 import lombok.Data;
 
 /**
- * @author : LittleBear
- * @description :
- * @createDate : 2024/11/5 20:55
+ * @Author: OlderHard
+ * @CreateTime: 2024-11-06
+ * @Description: result
+ * @Version: 1.0
  */
 @Data
 public class Result<T> {
@@ -27,7 +29,7 @@ public class Result<T> {
         return result;
     }
 
-    public static Result ok(Object data){
+    public static <T> Result ok(T data){
         Result result = new Result();
         result.setSuccess(true);
         result.setCode(ResultCodeEnum.SUCCESS.getCode());
@@ -37,19 +39,18 @@ public class Result<T> {
     }
     public static Result fail(){
         Result result = new Result();
-        result.setSuccess(true);
+        result.setSuccess(false);
         result.setCode(ResultCodeEnum.FAIL.getCode());
         result.setMsg(ResultCodeEnum.FAIL.getDesc());
         return result;
     }
 
-    public static Result fail(Object data){
+    public static <T> Result fail(T data){
         Result result = new Result();
-        result.setSuccess(true);
+        result.setSuccess(false);
         result.setCode(ResultCodeEnum.FAIL.getCode());
         result.setMsg(ResultCodeEnum.FAIL.getDesc());
         result.setData(data);
         return result;
     }
-
 }

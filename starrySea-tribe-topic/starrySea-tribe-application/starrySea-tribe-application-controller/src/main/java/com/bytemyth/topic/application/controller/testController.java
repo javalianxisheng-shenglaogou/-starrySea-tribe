@@ -1,8 +1,10 @@
 package com.bytemyth.topic.application.controller;
 
 
+import com.bytemyth.topic.infra.basic.entity.TopicCategory;
+import com.bytemyth.topic.infra.basic.service.TopicCategoryService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -13,18 +15,23 @@ import org.springframework.web.bind.annotation.RestController;
  */
 
 @RestController
-@RequestMapping
 public class testController {
-    /**
-     * @Description: 测试接口
-     * @param: null
-     * @return: String
-     * @Author:  OlderHard
-     * @date:  2024/11/5 20:04
-     */
 
     @GetMapping("/test")
+    /**
+     * @Description: 测试
+     * @return: java.lang.String
+     */
+
     public String test() {
         return "I am a meiMo";
+    }
+    @Autowired
+    private TopicCategoryService topicCategoryService;
+
+    @GetMapping("/test1")
+    public String testOne(String name){
+        TopicCategory topicCategory = topicCategoryService.queryById(3L);
+        return topicCategory.getCategoryName();
     }
 }
