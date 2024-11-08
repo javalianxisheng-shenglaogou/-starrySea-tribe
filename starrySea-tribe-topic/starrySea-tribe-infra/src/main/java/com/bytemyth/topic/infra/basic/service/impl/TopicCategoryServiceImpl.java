@@ -6,6 +6,7 @@ import com.bytemyth.topic.infra.basic.service.TopicCategoryService;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * 题目分类(TopicCategory)表服务实现类
@@ -37,6 +38,7 @@ public class TopicCategoryServiceImpl implements TopicCategoryService {
      */
     @Override
     public TopicCategory insert(TopicCategory topicCategory) {
+        System.out.println(topicCategory.toString());
         this.topicCategoryDao.insert(topicCategory);
         return topicCategory;
     }
@@ -48,9 +50,8 @@ public class TopicCategoryServiceImpl implements TopicCategoryService {
      * @return 实例对象
      */
     @Override
-    public TopicCategory update(TopicCategory topicCategory) {
-        int update = this.topicCategoryDao.update(topicCategory);
-        return topicCategory;
+    public void update(TopicCategory topicCategory) {
+        this.topicCategoryDao.update(topicCategory);
     }
 
     /**
@@ -60,7 +61,17 @@ public class TopicCategoryServiceImpl implements TopicCategoryService {
      * @return 是否成功
      */
     @Override
-    public boolean deleteById(Long id) {
-        return this.topicCategoryDao.deleteById(id) > 0;
+    public void deleteById(Long id) {
+        this.topicCategoryDao.deleteById(id);
+    }
+
+    @Override
+    public TopicCategory queryByCategoryName(TopicCategory topicCategory) {
+        return this.topicCategoryDao.queryByCategoryName(topicCategory);
+    }
+
+    @Override
+    public List<TopicCategory> query(TopicCategory topicCategory) {
+        return this.topicCategoryDao.query(topicCategory);
     }
 }

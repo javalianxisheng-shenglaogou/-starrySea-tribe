@@ -35,9 +35,9 @@ public interface TopicCategoryDao {
      * 新增数据
      *
      * @param topicCategory 实例对象
-     * @return 影响行数
+     * @return null
      */
-    int insert(TopicCategory topicCategory);
+    void insert(TopicCategory topicCategory);
 
     /**
      * 批量新增数据（MyBatis原生foreach方法）
@@ -62,7 +62,7 @@ public interface TopicCategoryDao {
      * @param topicCategory 实例对象
      * @return 影响行数
      */
-    int update(TopicCategory topicCategory);
+    void update(TopicCategory topicCategory);
 
     /**
      * 通过主键删除数据
@@ -70,7 +70,10 @@ public interface TopicCategoryDao {
      * @param id 主键
      * @return 影响行数
      */
-    int deleteById(Long id);
+    void deleteById(Long id);
 
+    TopicCategory queryByCategoryName(TopicCategory topicCategory);
+
+    List<TopicCategory> query(TopicCategory topicCategory);
 }
 

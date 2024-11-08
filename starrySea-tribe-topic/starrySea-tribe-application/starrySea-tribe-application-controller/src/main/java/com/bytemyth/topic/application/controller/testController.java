@@ -26,6 +26,7 @@ public class testController {
     public String test() {
         return "I am a meiMo";
     }
+
     @Autowired
     private TopicCategoryService topicCategoryService;
 

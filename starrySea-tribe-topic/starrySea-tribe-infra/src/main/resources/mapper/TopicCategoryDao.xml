@@ -23,6 +23,32 @@ id,category_name,category_type,image_url,parent_id,created_by,created_time,updat
         where id = #{id}
     </select>
 
+    <select id="queryByCategoryName" resultMap="TopicCategoryMap">
+        select
+            id,category_name,category_type,image_url,parent_id,created_by,created_time,updated_by,updated_time,is_deleted
+        from topic_category
+        where category_name=#{categoryName}
+    </select>
+
+    <select id="query" resultMap="TopicCategoryMap">
+        select
+        id, category_name, category_type, image_url, parent_id, created_by, created_time, updated_by, updated_time, is_deleted
+        from topic_category
+        where 1=1
+        <if test="parentId != null">
+            and parent_id = #{parentId}
+        </if>
+        <if test="categoryType != null">
+            and category_type = #{categoryType}
+        </if>
+        <if test="isDeleted != null">
+            and is_deleted = #{sDeleted}
+        </if>
+    </select>
+
+
+
+
     <!--统计总行数-->
     <select id="count" resultType="java.lang.Long">
         select count(1)
@@ -64,7 +90,7 @@ id,category_name,category_type,image_url,parent_id,created_by,created_time,updat
     <!--新增所有列-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">
         insert into topic_category(category_name,category_type,image_url,parent_id,created_by,created_time,updated_by,updated_time,is_deleted)
-        values (#{categoryName},#{categoryType},#{imageUrl},#{parentId},#{createdBy},#{createdTime},#{updatedBy},#{updatedTime},#{isDeleted})
+        values (#{categoryName},#{categoryType},#{imageUrl},#{parentId},#{createdBy},now(),#{updatedBy},now(),0)
     </insert>
 
     <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
@@ -104,12 +130,10 @@ category_name = values(category_name)category_type = values(category_type)image_
             <if test="createdBy != null and createdBy != ''">
                 created_by = #{createdBy},
             </if>
-            <if test="createdTime != null">
-                created_time = #{createdTime},
-            </if>
             <if test="updatedBy != null and updatedBy != ''">
                 updated_by = #{updatedBy},
             </if>
+            updated_time = now(),
             <if test="updatedTime != null">
                 updated_time = #{updatedTime},
             </if>

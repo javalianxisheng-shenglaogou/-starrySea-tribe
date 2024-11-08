@@ -9,6 +9,7 @@ import com.bytemyth.topic.infra.basic.service.TopicCategoryService;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * @Author: OlderHard
@@ -27,5 +28,30 @@ public class TopicCategoryDomainServiceImpl implements TopicCategoryDomainServic
     public void add(TopicCategoryBo topicCategoryBo) {
         TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertBoToCategory(topicCategoryBo);
         topicCategoryService.insert(topicCategory);
+    }
+
+    @Override
+    public TopicCategoryBo queryByCategoryName(TopicCategoryBo topicCategoryBo) {
+        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertBoToCategory(topicCategoryBo);
+        TopicCategory topicCategory1=topicCategoryService.queryByCategoryName(topicCategory);
+        return TopicCategoryConverter.INSTANCE.convertCategoryToBo(topicCategory1);
+    }
+
+    @Override
+    public List<TopicCategoryBo> query(TopicCategoryBo topicCategoryBo) {
+        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertBoToCategory(topicCategoryBo);
+        List<TopicCategory> topicCategories=topicCategoryService.query(topicCategory);
+        return TopicCategoryConverter.INSTANCE.convertCategoryListToBoList(topicCategories);
+    }
+
+    @Override
+    public void update(TopicCategoryBo topicCategoryBo) {
+        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertBoToCategory(topicCategoryBo);
+        topicCategoryService.update(topicCategory);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        topicCategoryService.deleteById(id);
     }
 }
