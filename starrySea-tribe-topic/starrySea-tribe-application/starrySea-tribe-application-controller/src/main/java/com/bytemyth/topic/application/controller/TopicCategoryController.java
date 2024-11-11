@@ -6,12 +6,12 @@ import com.bytemyth.topic.application.dto.TopicCategoryDTO;
 import com.bytemyth.topic.common.entity.Result;
 import com.bytemyth.topic.domain.entity.TopicCategoryBo;
 import com.bytemyth.topic.domain.service.TopicCategoryDomainService;
-import com.bytemyth.topic.infra.basic.service.impl.TopicCategoryServiceImpl;
+import org.apache.commons.lang3.StringUtils;
+import com.google.common.base.Preconditions;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -22,14 +22,25 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("topic/category")
+@Slf4j
 public class TopicCategoryController {
 
     @Autowired
     private TopicCategoryDomainService topicCategoryDomainService;
 
+    /**
+     * @Description: 新增分类
+     * @param: topicCategoryDTO
+     * @return: Result
+     */
+
     @PostMapping("/add")
     public Result add(@RequestBody TopicCategoryDTO topicCategoryDTO) {
         try {
+            Preconditions.checkNotNull(topicCategoryDTO.getCategoryType(),"分类类型不能为空");
+            Preconditions.checkArgument(!StringUtils.isBlank(topicCategoryDTO.getCategoryName()),"分类名称不能为空");
+            Preconditions.checkNotNull(topicCategoryDTO.getParentId(),"分类父级id不能为空");
+
             TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
             TopicCategoryBo topicCategoryBo1=topicCategoryDomainService.queryByCategoryName(topicCategoryBo);
             if (topicCategoryBo1 != null) {
@@ -38,9 +49,16 @@ public class TopicCategoryController {
             topicCategoryDomainService.add(topicCategoryBo);
             return Result.ok();
         } catch (Exception e) {
-            return Result.fail();
+            log.error("TopicCategoryController.add.error:{}",e.getMessage(),e);
+            return Result.fail("新增分类失败");
         }
     }
+
+    /**
+     * @Description: 查询分类
+     * @param: topicCategoryDTO
+     * @return: Result
+     */
 
     @PostMapping("/queryTopicCategory")
     public Result query(@RequestBody TopicCategoryDTO topicCategoryDTO){
@@ -49,20 +67,38 @@ public class TopicCategoryController {
             List<TopicCategoryBo> topicCategoryBoList=topicCategoryDomainService.query(topicCategoryBo);
             return Result.ok(TopicCategoryDTOConverter.INSTANCE.convertCategoryListToCategoryDTOList(topicCategoryBoList));
         } catch (Exception e) {
-            return Result.fail();
+            log.error("TopicCategoryController.queryTopicCategory.error:{}", e.getMessage(), e);
+            return Result.fail("查询失败");
         }
     }
+
+    /**
+     * @Description: 更新分类
+     * @param: topicCategoryDTO
+     * @return: Result
+     */
 
     @PostMapping("/updateTopicCategory")
     public Result update(@RequestBody TopicCategoryDTO topicCategoryDTO){
         try {
             TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
+            TopicCategoryBo topicCategoryBo1 = topicCategoryDomainService.queryByCategoryName(topicCategoryBo);
+            if (topicCategoryBo1==null){
+                return Result.fail("更新信息字段不存在");
+            }
             topicCategoryDomainService.update(topicCategoryBo);
             return Result.ok();
         } catch (Exception e) {
-            return Result.fail();
+            log.error("TopicCategoryController.queryTopicCategory.error:{}", e.getMessage(), e);
+            return Result.fail("查询失败");
         }
     }
+
+    /**
+     * @Description: 删除分类
+     * @param: topicCategoryDTO
+     * @return: Result
+     */
 
     @PostMapping("deleteTopicCategory")
     public Result delete(@RequestBody TopicCategoryDTO topicCategoryDTO){
@@ -70,7 +106,8 @@ public class TopicCategoryController {
             topicCategoryDomainService.deleteById(topicCategoryDTO.getId());
             return Result.ok();
         } catch (Exception e) {
-            return Result.fail();
+            log.error("TopicCategoryController.deleteTopicCategory.error:{}", e.getMessage(), e);
+            return Result.fail("删除失败");
         }
     }
 }

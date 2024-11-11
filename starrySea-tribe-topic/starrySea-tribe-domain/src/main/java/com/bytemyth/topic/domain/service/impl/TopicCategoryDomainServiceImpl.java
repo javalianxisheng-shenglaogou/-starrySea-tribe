@@ -34,6 +34,8 @@ public class TopicCategoryDomainServiceImpl implements TopicCategoryDomainServic
     public TopicCategoryBo queryByCategoryName(TopicCategoryBo topicCategoryBo) {
         TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertBoToCategory(topicCategoryBo);
         TopicCategory topicCategory1=topicCategoryService.queryByCategoryName(topicCategory);
+        System.out.println(topicCategory1);
+        if (topicCategory1!=null && topicCategory1.getIsDeleted()==1) return null;
         return TopicCategoryConverter.INSTANCE.convertCategoryToBo(topicCategory1);
     }
 

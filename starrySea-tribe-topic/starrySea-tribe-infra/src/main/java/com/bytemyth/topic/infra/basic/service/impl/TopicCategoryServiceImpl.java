@@ -62,7 +62,8 @@ public class TopicCategoryServiceImpl implements TopicCategoryService {
      */
     @Override
     public void deleteById(Long id) {
-        this.topicCategoryDao.deleteById(id);
+        TopicCategory topicCategory = topicCategoryDao.queryById(id);
+        topicCategory.setIsDeleted(1);
     }
 
     @Override
