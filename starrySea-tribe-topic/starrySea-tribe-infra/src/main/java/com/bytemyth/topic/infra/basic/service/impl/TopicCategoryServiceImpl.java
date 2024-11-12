@@ -33,9 +33,6 @@ public class TopicCategoryServiceImpl extends ServiceImpl<TopicCategoryDao, Topi
      **/
     @Override
     public TopicCategory insert(TopicCategory topicCategory) {
-        if(log.isInfoEnabled()){
-            log.info("TopicCategoryController.add.topicCategory:{}", JSON.toJSONString(topicCategory));
-        }
         this.topicCategoryDao.insert(topicCategory);
         return topicCategory;
     }
