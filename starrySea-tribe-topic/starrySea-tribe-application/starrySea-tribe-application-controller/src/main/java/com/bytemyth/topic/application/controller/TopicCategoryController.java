@@ -82,10 +82,6 @@ public class TopicCategoryController {
     public Result update(@RequestBody TopicCategoryDTO topicCategoryDTO){
         try {
             TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
-            TopicCategoryBo topicCategoryBo1 = topicCategoryDomainService.queryByCategoryName(topicCategoryBo);
-            if (topicCategoryBo1==null){
-                return Result.fail("更新信息字段不存在");
-            }
             topicCategoryDomainService.update(topicCategoryBo);
             return Result.ok();
         } catch (Exception e) {
