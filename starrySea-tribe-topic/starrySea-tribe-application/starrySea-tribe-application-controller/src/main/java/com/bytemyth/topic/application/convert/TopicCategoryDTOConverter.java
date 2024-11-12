@@ -2,7 +2,7 @@ package com.bytemyth.topic.application.convert;
 
 import com.bytemyth.topic.application.dto.TopicCategoryDTO;
 import com.bytemyth.topic.domain.enetity.TopicCategoryBO;
-import com.bytemyth.topic.infra.basic.entity.TopicCategory;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
