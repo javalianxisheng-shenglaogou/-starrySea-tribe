@@ -33,6 +33,7 @@ public class TopicCategoryServiceImpl extends ServiceImpl<TopicCategoryDao, Topi
      **/
     @Override
     public TopicCategory insert(TopicCategory topicCategory) {
+
         this.topicCategoryDao.insert(topicCategory);
         return topicCategory;
     }
