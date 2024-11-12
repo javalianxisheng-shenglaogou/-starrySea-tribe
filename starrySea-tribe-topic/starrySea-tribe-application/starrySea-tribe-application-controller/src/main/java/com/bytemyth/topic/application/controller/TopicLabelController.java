@@ -98,6 +98,12 @@ public class TopicLabelController {
         }
     }
 
+    /**
+     * @Description: 删除标签
+     * @param: topicLabelDTO
+     * @return: Result
+     */
+
     @PostMapping("/delete")
     public Result delete(@RequestBody TopicLabelDTO topicLabelDTO) {
         try {
