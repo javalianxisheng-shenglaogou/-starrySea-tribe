@@ -44,9 +44,9 @@ public class TopicLabelController {
     @PostMapping("/add")
     public Result add(@RequestBody TopicLabelDTO topicLabelDTO) {
         try {
-            Preconditions.checkNotNull(topicLabelDTO.getSortNum(),"标签排序不能为空");
-            Preconditions.checkNotNull(topicLabelDTO.getCategoryId(),"分类id不能为空");
-            Preconditions.checkArgument(!StringUtils.isBlank(topicLabelDTO.getLabelName()),"标签名称不能为空");
+            Preconditions.checkNotNull(topicLabelDTO.getSortNum(), "标签排序不能为空");
+            Preconditions.checkNotNull(topicLabelDTO.getCategoryId(), "分类id不能为空");
+            Preconditions.checkArgument(!StringUtils.isBlank(topicLabelDTO.getLabelName()), "标签名称不能为空");
 
             TopicLabelBo topicLabelBo = TopicLabelDTOConverter.INSTANCE.convertTopicLabelDTOToTopicLabelBo(topicLabelDTO);
 
