@@ -57,7 +57,7 @@ public class TopicLabelController {
             topicLabelDomainService.insert(topicLabelBo);
             return Result.ok();
         } catch (Exception e) {
-            log.error("TopicLabelController.add.error:{}",e.getMessage(),e);
+            log.error("TopicLabelController.add.error:{}", e.getMessage(), e);
             return Result.fail("新增标签失败");
         }
     }
@@ -75,7 +75,7 @@ public class TopicLabelController {
             List<TopicLabelDTO> topicLabelDTOS = TopicLabelDTOConverter.INSTANCE.convertTopicLabelListToTopicLabelDTOList(topicLabelDomainService.queryByCategoryId(topicLabelBo));
             return Result.ok(topicLabelDTOS);
         } catch (Exception e) {
-            log.error("TopicLabelController.queryTopicCategory.error:{}",e.getMessage(),e);
+            log.error("TopicLabelController.queryTopicCategory.error:{}", e.getMessage(), e);
             return Result.fail("查询标签失败");
         }
     }
@@ -93,7 +93,7 @@ public class TopicLabelController {
             topicLabelDomainService.update(topicLabelBo);
             return Result.ok();
         } catch (Exception e) {
-            log.error("TopicLabelController.update.error:{}",e.getMessage(),e);
+            log.error("TopicLabelController.update.error:{}", e.getMessage(), e);
             return Result.fail("更新标签失败");
         }
     }
@@ -111,7 +111,7 @@ public class TopicLabelController {
             topicLabelDomainService.delete(topicLabelBo);
             return Result.ok();
         } catch (Exception e) {
-            log.error("TopicLabelController.delete.error:{}",e.getMessage(),e);
+            log.error("TopicLabelController.delete.error:{}", e.getMessage(), e);
             return Result.fail("删除标签失败");
         }
     }
