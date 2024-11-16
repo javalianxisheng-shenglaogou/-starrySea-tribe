@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bytemyth.topic.infra.basic.mapper.TopicInfoDao">
+
+    <resultMap type="com.bytemyth.topic.infra.basic.entity.TopicInfo" id="TopicInfoMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="subjectName" column="subject_name" jdbcType="VARCHAR"/>
+        <result property="subjectDifficult" column="subject_difficult" jdbcType="INTEGER"/>
+        <result property="settleName" column="settle_name" jdbcType="VARCHAR"/>
+        <result property="subjectType" column="subject_type" jdbcType="INTEGER"/>
+        <result property="subject Score" column="subject _score" jdbcType="INTEGER"/>
+        <result property="subjectParse" column="subject_parse" jdbcType="VARCHAR"/>
+        <result property="createdBy" column="created_by" jdbcType="VARCHAR"/>
+        <result property="createdTime" column="created_time" jdbcType="TIMESTAMP"/>
+        <result property="updatedBy" column="updated_by" jdbcType="VARCHAR"/>
+        <result property="updatedTime" column="updated_time" jdbcType="TIMESTAMP"/>
+        <result property="isDeleted" column="is_deleted" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="TopicInfoMap">
+        select
+id,subject_name,subject_difficult,settle_name,subject_type,subject_score,subject_parse,created_by,created_time,updated_by,updated_time,is_deleted
+        from topic_info
+        where id = #{id}
+    </select>
+
+    <select id="queryByCategoryAndByLabelAndDifficult" resultMap="TopicInfoMap">
+        select
+            id,subject_name,subject_difficult,settle_name,subject_type,subject_score,subject_parse,created_by,created_time,updated_by,updated_time,is_deleted
+        from topic_info
+        where topic_info.id in
+              (select distinct subject_id from topic_mapping where category_id=#{categoryId} and label_id=#{labelId}) and topic_info.subject_difficult=#{subjectDifficult};
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from topic_info
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="subjectName != null and subjectName != ''">
+                and subject_name = #{subjectName}
+            </if>
+            <if test="subjectDifficult != null">
+                and subject_difficult = #{subjectDifficult}
+            </if>
+            <if test="settleName != null and settleName != ''">
+                and settle_name = #{settleName}
+            </if>
+            <if test="subjectType != null">
+                and subject_type = #{subjectType}
+            </if>
+            <if test="subject Score != null">
+                and subject _score = #{subject Score}
+            </if>
+            <if test="subjectParse != null and subjectParse != ''">
+                and subject_parse = #{subjectParse}
+            </if>
+            <if test="createdBy != null and createdBy != ''">
+                and created_by = #{createdBy}
+            </if>
+            <if test="createdTime != null">
+                and created_time = #{createdTime}
+            </if>
+            <if test="updatedBy != null and updatedBy != ''">
+                and updated_by = #{updatedBy}
+            </if>
+            <if test="updatedTime != null">
+                and updated_time = #{updatedTime}
+            </if>
+            <if test="isDeleted != null">
+                and is_deleted = #{isDeleted}
+            </if>
+        </where>
+    </select>
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into topic_info(subject_name,subject_difficult,settle_name,subject_type,subject_score,subject_parse,created_by,created_time,updated_by,updated_time,is_deleted)
+        values (#{subjectName},#{subjectDifficult},#{settleName},#{subjectType},#{subjectScore},#{subjectParse},#{createdBy},now(),#{updatedBy},now(),0);
+
+    </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into topic_info(subject_namesubject_difficultsettle_namesubject_typesubject _scoresubject_parsecreated_bycreated_timeupdated_byupdated_timeis_deleted)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.subjectName}#{entity.subjectDifficult}#{entity.settleName}#{entity.subjectType}#{entity.subject Score}#{entity.subjectParse}#{entity.createdBy}#{entity.createdTime}#{entity.updatedBy}#{entity.updatedTime}#{entity.isDeleted})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into topic_info(subject_namesubject_difficultsettle_namesubject_typesubject _scoresubject_parsecreated_bycreated_timeupdated_byupdated_timeis_deleted)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.subjectName}#{entity.subjectDifficult}#{entity.settleName}#{entity.subjectType}#{entity.subject Score}#{entity.subjectParse}#{entity.createdBy}#{entity.createdTime}#{entity.updatedBy}#{entity.updatedTime}#{entity.isDeleted})
+        </foreach>
+        on duplicate key update
+subject_name = values(subject_name)subject_difficult = values(subject_difficult)settle_name = values(settle_name)subject_type = values(subject_type)subject _score = values(subject _score)subject_parse = values(subject_parse)created_by = values(created_by)created_time = values(created_time)updated_by = values(updated_by)updated_time = values(updated_time)is_deleted = values(is_deleted)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update topic_info
+        <set>
+            <if test="subjectName != null and subjectName != ''">
+                subject_name = #{subjectName},
+            </if>
+            <if test="subjectDifficult != null">
+                subject_difficult = #{subjectDifficult},
+            </if>
+            <if test="settleName != null and settleName != ''">
+                settle_name = #{settleName},
+            </if>
+            <if test="subjectType != null">
+                subject_type = #{subjectType},
+            </if>
+            <if test="subject Score != null">
+                subject _score = #{subject Score},
+            </if>
+            <if test="subjectParse != null and subjectParse != ''">
+                subject_parse = #{subjectParse},
+            </if>
+            <if test="createdBy != null and createdBy != ''">
+                created_by = #{createdBy},
+            </if>
+            <if test="createdTime != null">
+                created_time = #{createdTime},
+            </if>
+            <if test="updatedBy != null and updatedBy != ''">
+                updated_by = #{updatedBy},
+            </if>
+            <if test="updatedTime != null">
+                updated_time = #{updatedTime},
+            </if>
+            <if test="isDeleted != null">
+                is_deleted = #{isDeleted},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from topic_info where id = #{id}
+    </delete>
+
+</mapper>
+

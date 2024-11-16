@@ -46,6 +46,6 @@ public interface TopicLabelService {
 
     TopicLabel queryByLabelName(TopicLabel topicLabel);
 
-    List<TopicLabel> queryByCategoryId(TopicLabel topicLabel);
+    List<TopicLabel> queryByCategoryId(Long categoryId);
 
 }

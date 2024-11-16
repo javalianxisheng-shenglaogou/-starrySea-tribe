@@ -2,10 +2,8 @@ package com.bytemyth.topic.application.controller;
 
 
 import com.bytemyth.topic.application.convert.TopicLabelDTOConverter;
-import com.bytemyth.topic.application.dto.TopicCategoryDTO;
 import com.bytemyth.topic.application.dto.TopicLabelDTO;
 import com.bytemyth.topic.common.entity.Result;
-import com.bytemyth.topic.domain.convert.TopicLabelConverter;
 import com.bytemyth.topic.domain.entity.TopicLabelBo;
 import com.bytemyth.topic.domain.service.TopicLabelDomainService;
 import com.google.common.base.Preconditions;
@@ -16,7 +14,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.apache.commons.lang3.StringUtils;
 
 import java.util.List;
 
@@ -71,8 +68,8 @@ public class TopicLabelController {
     @PostMapping("/queryTopicCategory")
     public Result queryTopicCategory(@RequestBody TopicLabelDTO topicLabelDTO) {
         try {
-            TopicLabelBo topicLabelBo = TopicLabelDTOConverter.INSTANCE.convertTopicLabelDTOToTopicLabelBo(topicLabelDTO);
-            List<TopicLabelDTO> topicLabelDTOS = TopicLabelDTOConverter.INSTANCE.convertTopicLabelListToTopicLabelDTOList(topicLabelDomainService.queryByCategoryId(topicLabelBo));
+            Long categoryId = Long.parseLong(topicLabelDTO.getCategoryId());
+            List<TopicLabelDTO> topicLabelDTOS = TopicLabelDTOConverter.INSTANCE.convertTopicLabelListToTopicLabelDTOList(topicLabelDomainService.queryByCategoryId(categoryId));
             return Result.ok(topicLabelDTOS);
         } catch (Exception e) {
             log.error("TopicLabelController.queryTopicCategory.error:{}", e.getMessage(), e);
@@ -85,7 +82,6 @@ public class TopicLabelController {
      * @param: topicLabelDTO
      * @return: Result
      */
-
     @PostMapping("/update")
     public Result update(@RequestBody TopicLabelDTO topicLabelDTO) {
         try {

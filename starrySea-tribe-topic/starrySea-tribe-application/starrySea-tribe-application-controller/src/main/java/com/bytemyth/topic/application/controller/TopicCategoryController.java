@@ -55,7 +55,7 @@ public class TopicCategoryController {
     }
 
     /**
-     * @Description: 查询分类
+     * @Description: 查询一级分类
      * @param: topicCategoryDTO
      * @return: Result
      */
@@ -70,6 +70,29 @@ public class TopicCategoryController {
             log.error("TopicCategoryController.queryTopicCategory.error:{}", e.getMessage(), e);
             return Result.fail("查询失败");
         }
+    }
+
+    /**
+     * @Description: 查询二级分类
+     * @param: topicCategoryDTO
+     * @return: Result
+     */
+
+    @PostMapping("/querySecondTopicCategory")
+    public Result querySecond(@RequestBody TopicCategoryDTO topicCategoryDTO){
+        try {
+            TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
+            List<TopicCategoryBo> topicCategoryBoList=topicCategoryDomainService.query(topicCategoryBo);
+            return Result.ok(TopicCategoryDTOConverter.INSTANCE.convertCategoryListToCategoryDTOList(topicCategoryBoList));
+        } catch (Exception e) {
+            log.error("TopicCategoryController.queryTopicCategory.error:{}", e.getMessage(), e);
+            return Result.fail("查询失败");
+        }
+    }
+
+    @PostMapping("queryCategoryAndLabel")
+    public Result queryCategoryAndLabel(@RequestBody TopicCategoryDTO topicCategoryDTO){
+        return Result.ok();
     }
 
     /**

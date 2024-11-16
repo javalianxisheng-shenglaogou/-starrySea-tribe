@@ -3,10 +3,13 @@ package com.bytemyth.topic.infra.basic.service.impl;
 import com.bytemyth.topic.infra.basic.entity.TopicLabel;
 import com.bytemyth.topic.infra.basic.mapper.TopicLabelDao;
 import com.bytemyth.topic.infra.basic.service.TopicLabelService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
+import com.bytemyth.topic.infra.basic.entity.TopicCategory;
 import javax.annotation.Resource;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 题目标签表(TopicLabel)表服务实现类
@@ -18,6 +21,8 @@ import java.util.List;
 public class TopicLabelServiceImpl implements TopicLabelService {
     @Resource
     private TopicLabelDao topicLabelDao;
+    @Autowired
+    private TopicCategoryServiceImpl topicCategoryService;
 
     /**
      * 通过ID查询单条数据
@@ -71,7 +76,7 @@ public class TopicLabelServiceImpl implements TopicLabelService {
     }
 
     @Override
-    public List<TopicLabel> queryByCategoryId(TopicLabel topicLabel) {
-        return topicLabelDao.queryByCategoryId(topicLabel);
+    public List<TopicLabel> queryByCategoryId(Long categoryId) {
+        return topicLabelDao.queryByCategoryId(categoryId);
     }
 }

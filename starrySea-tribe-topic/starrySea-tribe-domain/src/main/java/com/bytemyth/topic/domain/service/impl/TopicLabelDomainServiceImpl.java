@@ -1,6 +1,7 @@
 package com.bytemyth.topic.domain.service.impl;
 
 
+import com.bytemyth.topic.common.enums.IsDeletedStateEnum;
 import com.bytemyth.topic.domain.convert.TopicLabelConverter;
 import com.bytemyth.topic.domain.entity.TopicLabelBo;
 import com.bytemyth.topic.domain.service.TopicLabelDomainService;
@@ -36,9 +37,8 @@ public class TopicLabelDomainServiceImpl implements TopicLabelDomainService {
     }
 
     @Override
-    public List<TopicLabelBo> queryByCategoryId(TopicLabelBo topicLabelBo) {
-        TopicLabel topicLabel = TopicLabelConverter.INSTANCE.topicLabelBoToTopicLabel(topicLabelBo);
-        List<TopicLabel> topicLabels=topicLabelService.queryByCategoryId(topicLabel);
+    public List<TopicLabelBo> queryByCategoryId(Long categoryId) {
+        List<TopicLabel> topicLabels=topicLabelService.queryByCategoryId(categoryId);
         return TopicLabelConverter.INSTANCE.topicLabelBoListToTopicLabelBoList(topicLabels);
     }
 
@@ -51,7 +51,7 @@ public class TopicLabelDomainServiceImpl implements TopicLabelDomainService {
     @Override
     public void delete(TopicLabelBo topicLabelBo) {
         TopicLabel topicLabel = TopicLabelConverter.INSTANCE.topicLabelBoToTopicLabel(topicLabelBo);
-        topicLabel.setIsDeleted(1);
+        topicLabel.setIsDeleted(IsDeletedStateEnum.DELETED.getCode());
         topicLabelService.update(topicLabel);
     }
 }

@@ -9,7 +9,7 @@ public interface TopicLabelDomainService {
 
     void insert(TopicLabelBo topicLabelBo);
 
-    List<TopicLabelBo> queryByCategoryId(TopicLabelBo topicLabelBo);
+    List<TopicLabelBo> queryByCategoryId(Long categoryId);
 
     void update(TopicLabelBo topicLabelBo);
 

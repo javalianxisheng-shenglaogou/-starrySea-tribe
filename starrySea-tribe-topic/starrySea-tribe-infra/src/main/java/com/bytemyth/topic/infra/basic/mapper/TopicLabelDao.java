@@ -1,8 +1,10 @@
 package com.bytemyth.topic.infra.basic.mapper;
 
+import com.bytemyth.topic.infra.basic.entity.TopicCategory;
 import com.bytemyth.topic.infra.basic.entity.TopicLabel;
 import org.apache.ibatis.annotations.Param;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 题目标签表(TopicLabel)表数据库访问层
@@ -71,6 +73,6 @@ public interface TopicLabelDao {
 
     TopicLabel queryByLabelName(TopicLabel topicLabel);
 
-    List<TopicLabel> queryByCategoryId(TopicLabel topicLabel);
+    List<TopicLabel> queryByCategoryId(Long categoryId);
 }
 

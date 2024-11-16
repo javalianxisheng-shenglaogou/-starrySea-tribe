@@ -28,17 +28,12 @@ id,label_name,sort_num,category_id,created_by,created_time,updated_by,updated_ti
         where label_name=#{labelName}
     </select>
 
-    <select id="queryByCategoryId" resultMap="TopicLabelMap">
+    <select id="queryByCategoryId" resultMap="TopicLabelMap" parameterType="Long">
         select
             id,label_name,sort_num,category_id,created_by,created_time,updated_by,updated_time,is_deleted
         from topic_label
-        where 1=1
-        <if test="categoryId != null">
-            and category_id = #{categoryId}
-        </if>
-        <if test="isDeleted != null">
-            and is_deleted = #{isDeleted}
-        </if>
+        where topic_label.id in (select label_id from topic_mapping where topic_mapping.category_id=#{categoryId})
+          and is_deleted=0;
     </select>
 
     <!--统计总行数-->
