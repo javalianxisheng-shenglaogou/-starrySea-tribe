@@ -2,6 +2,7 @@ package com.bytemyth.topic.infra.basic.mapper;
 
 import com.bytemyth.topic.infra.basic.entity.TopicCategory;
 import com.bytemyth.topic.infra.basic.entity.TopicLabel;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +13,7 @@ import java.util.Map;
  * @author makejava
  * @since 2024-11-12 16:00:26
  */
+@Mapper
 public interface TopicLabelDao {
 
     /**

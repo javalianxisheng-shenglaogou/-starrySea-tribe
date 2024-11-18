@@ -1,6 +1,7 @@
 package com.bytemyth.topic.infra.basic.mapper;
 
 import com.bytemyth.topic.infra.basic.entity.TopicBrief;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import java.util.List;
 
@@ -10,6 +11,7 @@ import java.util.List;
  * @author makejava
  * @since 2024-11-15 20:06:47
  */
+@Mapper
 public interface TopicBriefDao {
 
     /**
