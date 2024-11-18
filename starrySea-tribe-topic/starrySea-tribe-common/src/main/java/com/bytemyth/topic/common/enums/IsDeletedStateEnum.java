@@ -2,6 +2,11 @@ package com.bytemyth.topic.common.enums;
 
 import lombok.Getter;
 
+/**
+ * @author : LittleBear
+ * @description :
+ * @createDate : 2024/11/5 20:24
+ */
 @Getter
 public enum IsDeletedStateEnum {
     DELETED(1,"已删除"),
