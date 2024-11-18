@@ -28,4 +28,10 @@ spring:
         config:
           enabled: true
 
+es:
+  cluster:
+    esClusterConfigs[0]:
+      name: 4f33050782ea
+      nodes: 124.221.56.157:9200
+
 privateKey: MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAJTiYFxIdQgTbUKUXKV/rxgjNCgyPP1QyDaNGPylzs60NL3tXtIaq6kCI3KUY3ZHRO7SOIZ1kur20kFxfmWUYDECAwEAAQ==

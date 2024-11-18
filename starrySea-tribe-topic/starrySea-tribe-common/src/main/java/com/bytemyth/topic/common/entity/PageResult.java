@@ -29,6 +29,13 @@ public class PageResult<T> {
 
     private Integer end = 0;
 
+    public void setRecords(List<T> result) {
+        this.result = result;
+        if (result != null && result.size() > 0) {
+            setTotal(result.size());
+        }
+    }
+
     public void setResult(List<T> result) {
         this.result = result;
         if (result != null && result.size() > 0) {
