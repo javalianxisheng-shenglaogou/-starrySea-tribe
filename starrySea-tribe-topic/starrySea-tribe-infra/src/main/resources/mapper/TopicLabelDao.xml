@@ -1,24 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper
-        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.bytemyth.topic.infra.basic.mapper.TopicLabelDao">
 
-    <resultMap id="TopicLabelMap" type="com.bytemyth.topic.infra.basic.entity.TopicLabel">
-            <id property="id" column="id" jdbcType="BIGINT"/>
-            <result property="labelName" column="label_name" jdbcType="VARCHAR"/>
-            <result property="sortNum" column="sort_num" jdbcType="INTEGER"/>
-            <result property="categoryId" column="category_id" jdbcType="VARCHAR"/>
-            <result property="createdBy" column="created_by" jdbcType="VARCHAR"/>
-            <result property="createdTime" column="created_time" jdbcType="TIMESTAMP"/>
-            <result property="updatedBy" column="updated_by" jdbcType="VARCHAR"/>
-            <result property="updatedTime" column="updated_time" jdbcType="TIMESTAMP"/>
-            <result property="isDeleted" column="is_deleted" jdbcType="TINYINT"/>
+    <resultMap type="com.bytemyth.topic.infra.basic.entity.TopicLabel" id="TopicLabelMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="labelName" column="label_name" jdbcType="VARCHAR"/>
+        <result property="sortNum" column="sort_num" jdbcType="INTEGER"/>
+        <result property="categoryId" column="category_id" jdbcType="VARCHAR"/>
+        <result property="createdBy" column="created_by" jdbcType="VARCHAR"/>
+        <result property="createdTime" column="created_time" jdbcType="TIMESTAMP"/>
+        <result property="updatedBy" column="updated_by" jdbcType="VARCHAR"/>
+        <result property="updatedTime" column="updated_time" jdbcType="TIMESTAMP"/>
+        <result property="isDeleted" column="is_deleted" jdbcType="INTEGER"/>
     </resultMap>
 
-    <select id="queryLabel" resultMap="TopicLabelMap">
+    <!--查询单个-->
+    <select id="queryById" resultMap="TopicLabelMap">
         select
-        id, label_name, sort_num, created_by, created_time, updated_by, is_deleted, updated_time
+id,label_name,sort_num,category_id,created_by,created_time,updated_by,updated_time,is_deleted
+        from topic_label
+        where id = #{id}
+    </select>
+
+    <select id="queryByLabelName" resultMap="TopicLabelMap">
+        select id,label_name,sort_num,category_id,created_by,created_time,updated_by,updated_time,is_deleted
+        from topic_label
+        where label_name=#{labelName}
+    </select>
+
+    <select id="queryByCategoryId" resultMap="TopicLabelMap" parameterType="Long">
+        select
+            id,label_name,sort_num,category_id,created_by,created_time,updated_by,updated_time,is_deleted
+        from topic_label
+        where topic_label.id in (select label_id from topic_mapping where topic_mapping.category_id=#{categoryId})
+          and is_deleted=0;
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
         from topic_label
         <where>
             <if test="id != null">
@@ -27,11 +47,11 @@
             <if test="labelName != null and labelName != ''">
                 and label_name = #{labelName}
             </if>
-            <if test="categoryId != null">
-                and category_id = #{categoryId}
-            </if>
             <if test="sortNum != null">
                 and sort_num = #{sortNum}
+            </if>
+            <if test="categoryId != null and categoryId != ''">
+                and category_id = #{categoryId}
             </if>
             <if test="createdBy != null and createdBy != ''">
                 and created_by = #{createdBy}
@@ -39,23 +59,77 @@
             <if test="createdTime != null">
                 and created_time = #{createdTime}
             </if>
-            <if test="updatedBy != null and updateBy != ''">
-                and update_by = #{updateBy}
+            <if test="updatedBy != null and updatedBy != ''">
+                and updated_by = #{updatedBy}
+            </if>
+            <if test="updatedTime != null">
+                and updated_time = #{updatedTime}
             </if>
             <if test="isDeleted != null">
                 and is_deleted = #{isDeleted}
-            </if>
-            <if test="updatedTime != null">
-                and update_time = #{updateTime}
             </if>
         </where>
     </select>
 
     <!--新增所有列-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">
-        insert into topic_label(label_name, sort_num, category_id, created_by, created_time, updated_by, is_deleted,
-                                  updated_time)
-        values (#{labelName}, #{sortNum}, #{categoryId}, #{createdBy}, #{createdTime}, #{updatedBy}, #{isDeleted},
-                #{updatedTime})
+        insert into topic_label(label_name,sort_num,category_id,created_by,created_time,updated_by,updated_time,is_deleted)
+        values (#{labelName},#{sortNum},#{categoryId},#{createdBy},now(),#{updatedBy},now(),0)
     </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into topic_label(label_namesort_numcategory_idcreated_bycreated_timeupdated_byupdated_timeis_deleted)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.labelName}#{entity.sortNum}#{entity.categoryId}#{entity.createdBy}#{entity.createdTime}#{entity.updatedBy}#{entity.updatedTime}#{entity.isDeleted})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into topic_label(label_namesort_numcategory_idcreated_bycreated_timeupdated_byupdated_timeis_deleted)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.labelName}#{entity.sortNum}#{entity.categoryId}#{entity.createdBy}#{entity.createdTime}#{entity.updatedBy}#{entity.updatedTime}#{entity.isDeleted})
+        </foreach>
+        on duplicate key update
+label_name = values(label_name)sort_num = values(sort_num)category_id = values(category_id)created_by = values(created_by)created_time = values(created_time)updated_by = values(updated_by)updated_time = values(updated_time)is_deleted = values(is_deleted)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update topic_label
+        <set>
+            <if test="labelName != null and labelName != ''">
+                label_name = #{labelName},
+            </if>
+            <if test="sortNum != null">
+                sort_num = #{sortNum},
+            </if>
+            <if test="categoryId != null and categoryId != ''">
+                category_id = #{categoryId},
+            </if>
+            <if test="createdBy != null and createdBy != ''">
+                created_by = #{createdBy},
+            </if>
+            <if test="createdTime != null">
+                created_time = #{createdTime},
+            </if>
+            <if test="updatedBy != null and updatedBy != ''">
+                updated_by = #{updatedBy},
+            </if>
+            <if test="updatedTime != null">
+                updated_time = #{updatedTime},
+            </if>
+            <if test="isDeleted != null">
+                is_deleted = #{isDeleted},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from topic_label where id = #{id}
+    </delete>
 </mapper>
+

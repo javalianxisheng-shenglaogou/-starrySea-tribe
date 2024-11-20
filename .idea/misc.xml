@@ -10,6 +10,10 @@
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/starrySea-tribe-topic/pom.xml" />
         <option value="$PROJECT_DIR$/starrySea-tribe-auth/pom.xml" />
+        <option value="$PROJECT_DIR$/starrySea-tribe-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/starrySea-tribe-wx/pom.xml" />
+        <option value="$PROJECT_DIR$/starrySea-tribe-chat/pom.xml" />
+        <option value="$PROJECT_DIR$/starrySea-tribe-oss/pom.xml" />
       </list>
     </option>
   </component>

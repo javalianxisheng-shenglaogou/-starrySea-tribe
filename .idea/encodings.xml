@@ -29,6 +29,8 @@
     <file url="file://$PROJECT_DIR$/starrySea-tribe-chat/starrySea-tribe-chat-api/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starrySea-tribe-chat/starrySea-tribe-chat-server/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starrySea-tribe-chat/starrySea-tribe-chat-server/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starrySea-tribe-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starrySea-tribe-gateway/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starrySea-tribe-oss/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starrySea-tribe-oss/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starrySea-tribe-topic/src/main/java" charset="UTF-8" />
@@ -49,5 +51,7 @@
     <file url="file://$PROJECT_DIR$/starrySea-tribe-topic/starrySea-tribe-infra/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starrySea-tribe-topic/starrySea-tribe-starter/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/starrySea-tribe-topic/starrySea-tribe-starter/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starrySea-tribe-wx/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/starrySea-tribe-wx/src/main/resources" charset="UTF-8" />
   </component>
 </project>

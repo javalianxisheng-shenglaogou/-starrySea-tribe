@@ -61,6 +61,7 @@
                 </ModuleInfoGo>
               </list>
             </option>
+
             <option name="needsComment" value="true" />
             <option name="needsModel" value="true" />
             <option name="relativePackage" value="domain" />

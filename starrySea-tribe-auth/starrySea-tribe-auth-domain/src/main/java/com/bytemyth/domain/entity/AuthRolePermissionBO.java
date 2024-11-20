@@ -1,0 +1,28 @@
+package com.bytemyth.domain.entity;
+
+import lombok.Data;
+
+import java.io.Serializable;
+import java.util.List;
+
+/*
+ * 角色bo
+ *
+ * @Param
+ * @Return null
+ * @Author LittleBear
+ * @Date 2024/11/20 22:49
+ **/
+@Data
+public class AuthRolePermissionBO implements Serializable {
+    private static final long serialVersionUID = 459343371709166261L;
+    
+    private Long id;
+    
+    private Long roleId;
+    
+    private Long permissionId;
+
+    private List<Long> permissionIdList;
+}
+

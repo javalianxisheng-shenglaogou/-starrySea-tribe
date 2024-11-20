@@ -1,23 +1,16 @@
 package com.bytemyth.topic.infra.basic.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
-import com.bytemyth.topic.infra.basic.entity.TopicCategory;
 import com.bytemyth.topic.infra.basic.entity.TopicLabel;
 
 import java.util.List;
 
 /**
-* @author LittleBear
-* @description 针对表【topic_label(题目标签表)】的数据库操作Service
-* @createDate 2024-11-07 16:05:49
-*/
-public interface TopicLabelService extends IService<TopicLabel> {
-
-
-    /**
-     * 插入单条数据
-     */
-    TopicLabel insert(TopicLabel topicLabel);
+ * 题目标签表(TopicLabel)表服务接口
+ *
+ * @author makejava
+ * @since 2024-11-12 16:00:27
+ */
+public interface TopicLabelService {
 
     /**
      * 通过ID查询单条数据
@@ -28,18 +21,31 @@ public interface TopicLabelService extends IService<TopicLabel> {
     TopicLabel queryById(Long id);
 
     /**
-     * 修改数据
+     * 新增数据
      *
-     * @param topicCategory 实例对象
+     * @param topicLabel 实例对象
      * @return 实例对象
      */
+    TopicLabel insert(TopicLabel topicLabel);
 
-    int deleteById(TopicLabel topicLabel);
+    /**
+     * 修改数据
+     *
+     * @param topicLabel 实例对象
+     * @return 实例对象
+     */
+    TopicLabel update(TopicLabel topicLabel);
 
-    int update(TopicLabel topicLabel);
+    /**
+     * 通过主键删除数据
+     *
+     * @param id 主键
+     * @return 是否成功
+     */
+    boolean deleteById(Long id);
 
-    List<TopicLabel> queryLabel(TopicLabel topicLabel);
+    TopicLabel queryByLabelName(TopicLabel topicLabel);
 
-    Integer queryTopicCount(Long id);
+    List<TopicLabel> queryByCategoryId(Long categoryId);
 
 }

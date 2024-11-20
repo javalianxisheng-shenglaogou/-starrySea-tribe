@@ -2,11 +2,6 @@ package com.bytemyth.topic.common.enums;
 
 import lombok.Getter;
 
-/**
- * @author : LittleBear
- * @description :
- * @createDate : 2024/11/5 20:58
- */
 @Getter
 public enum ResultCodeEnum {
     SUCCESS(200,"成功"),

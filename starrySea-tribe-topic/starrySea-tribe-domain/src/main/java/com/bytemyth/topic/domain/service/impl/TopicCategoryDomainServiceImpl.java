@@ -1,71 +1,58 @@
 package com.bytemyth.topic.domain.service.impl;
 
-import com.alibaba.fastjson.JSON;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.bytemyth.topic.common.enums.IsDeletedStateEnum;
+
 import com.bytemyth.topic.domain.convert.TopicCategoryConverter;
-import com.bytemyth.topic.domain.enetity.TopicCategoryBO;
+import com.bytemyth.topic.domain.entity.TopicCategoryBo;
 import com.bytemyth.topic.domain.service.TopicCategoryDomainService;
 import com.bytemyth.topic.infra.basic.entity.TopicCategory;
-import com.bytemyth.topic.infra.basic.mapper.TopicCategoryDao;
 import com.bytemyth.topic.infra.basic.service.TopicCategoryService;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.List;
 
 /**
-* @author LittleBear
-* @description 针对表【topic_category(题目分类)】的数据库操作Service实现
-* @createDate 2024-11-05 18:33:40
-*/
+ * @Author: OlderHard
+ * @CreateTime: 2024-11-06
+ * @Description:
+ * @Version: 1.0
+ */
 @Service
-@Slf4j
-public class TopicCategoryDomainServiceImpl extends ServiceImpl<TopicCategoryDao, TopicCategory> implements TopicCategoryDomainService {
+public class TopicCategoryDomainServiceImpl implements TopicCategoryDomainService {
 
     @Resource
-    TopicCategoryService topicCategoryService;
+    private TopicCategoryService topicCategoryService;
+
+
     @Override
-    public void add(TopicCategoryBO topicCategoryBO) {
-        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertToCategory(topicCategoryBO);
-        topicCategory.setIsDeleted(IsDeletedStateEnum.UN_DELETED.getCode());
+    public void add(TopicCategoryBo topicCategoryBo) {
+        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertBoToCategory(topicCategoryBo);
         topicCategoryService.insert(topicCategory);
     }
 
     @Override
-    public List<TopicCategoryBO> queryList(TopicCategoryBO topicCategoryBO) {
-        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertToCategory(topicCategoryBO);
-        topicCategory.setIsDeleted(IsDeletedStateEnum.UN_DELETED.getCode());
-        List<TopicCategory> topicCategoryList = topicCategoryService.queryTopic(topicCategory);
-        List<TopicCategoryBO> topicCategoryBOList = TopicCategoryConverter.INSTANCE.convertToCategoryList(topicCategoryList);
-        if (log.isInfoEnabled()) {
-            log.info("SubjectCategoryController.queryPrimaryCategory.boList:{}",
-                    JSON.toJSONString(topicCategoryBOList));
-        }
-        topicCategoryBOList.forEach(bo -> {
-            Integer queryTopicCount = topicCategoryService.queryTopicCount(bo.getId());
-            bo.setCount(queryTopicCount);
-        });
-        return topicCategoryBOList;
+    public TopicCategoryBo queryByCategoryName(TopicCategoryBo topicCategoryBo) {
+        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertBoToCategory(topicCategoryBo);
+        TopicCategory topicCategory1=topicCategoryService.queryByCategoryName(topicCategory);
+        if (topicCategory1!=null && topicCategory1.getIsDeleted()==1) return null;
+        return TopicCategoryConverter.INSTANCE.convertCategoryToBo(topicCategory1);
     }
 
     @Override
-    public boolean deleteById(TopicCategoryBO topicCategoryBO) {
-        return false;
+    public List<TopicCategoryBo> query(TopicCategoryBo topicCategoryBo) {
+        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertBoToCategory(topicCategoryBo);
+        List<TopicCategory> topicCategories=topicCategoryService.query(topicCategory);
+        return TopicCategoryConverter.INSTANCE.convertCategoryListToBoList(topicCategories);
     }
 
     @Override
-    public boolean update(TopicCategoryBO topicCategoryBO) {
-        return false;
+    public void update(TopicCategoryBo topicCategoryBo) {
+        TopicCategory topicCategory = TopicCategoryConverter.INSTANCE.convertBoToCategory(topicCategoryBo);
+        topicCategoryService.update(topicCategory);
     }
 
     @Override
-    public List<TopicCategoryBO> queryTopicAndLabel(TopicCategoryBO topicCategoryBO) {
-        return null;
+    public void deleteById(Long id) {
+        topicCategoryService.deleteById(id);
     }
 }
-
-
-
-

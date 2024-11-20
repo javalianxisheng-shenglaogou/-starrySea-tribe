@@ -1,31 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper
-        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.bytemyth.topic.infra.basic.mapper.TopicCategoryDao">
 
-    <resultMap id="TopicCategoryMap" type="com.bytemyth.topic.infra.basic.entity.TopicCategory">
-            <id property="id" column="id" jdbcType="BIGINT"/>
-            <result property="categoryName" column="category_name" jdbcType="VARCHAR"/>
-            <result property="categoryType" column="category-type" jdbcType="TINYINT"/>
-            <result property="imageUrl" column="image_url" jdbcType="VARCHAR"/>
-            <result property="parentId" column="parent_id" jdbcType="BIGINT"/>
-            <result property="createdBy" column="created_by" jdbcType="VARCHAR"/>
-            <result property="createdTime" column="created_time" jdbcType="TIMESTAMP"/>
-            <result property="updatedBy" column="updated_by" jdbcType="VARCHAR"/>
-            <result property="updatedTime" column="updated_time" jdbcType="TIMESTAMP"/>
-            <result property="isDeleted" column="is_deleted" jdbcType="TINYINT"/>
+    <resultMap type="com.bytemyth.topic.infra.basic.entity.TopicCategory" id="TopicCategoryMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="categoryName" column="category_name" jdbcType="VARCHAR"/>
+        <result property="categoryType" column="category_type" jdbcType="INTEGER"/>
+        <result property="imageUrl" column="image_url" jdbcType="VARCHAR"/>
+        <result property="parentId" column="parent_id" jdbcType="INTEGER"/>
+        <result property="createdBy" column="created_by" jdbcType="VARCHAR"/>
+        <result property="createdTime" column="created_time" jdbcType="TIMESTAMP"/>
+        <result property="updatedBy" column="updated_by" jdbcType="VARCHAR"/>
+        <result property="updatedTime" column="updated_time" jdbcType="TIMESTAMP"/>
+        <result property="isDeleted" column="is_deleted" jdbcType="INTEGER"/>
     </resultMap>
 
-    <sql id="Base_Column_List">
-        id,category_name,category-type,
-        image_url,parent_id,created_by,
-        created_time,updated_by,updated_time,
-        is_deleted
-    </sql>
+    <!--查询单个-->
+    <select id="queryById" resultMap="TopicCategoryMap">
+        select
+id,category_name,category_type,image_url,parent_id,created_by,created_time,updated_by,updated_time,is_deleted
+        from topic_category
+        where id = #{id}
+    </select>
 
-    <select id="queryCategory" resultMap="TopicCategoryMap">
-        select * from topic_category
+    <select id="queryByCategoryName" resultMap="TopicCategoryMap">
+        select
+            id,category_name,category_type,image_url,parent_id,created_by,created_time,updated_by,updated_time,is_deleted
+        from topic_category
+        where category_name=#{categoryName}
+    </select>
+
+    <select id="query" resultMap="TopicCategoryMap">
+        select
+        id, category_name, category_type, image_url, parent_id, created_by, created_time, updated_by, updated_time, is_deleted
+        from topic_category
+        where 1=1
+        <if test="parentId != null">
+            and parent_id = #{parentId}
+        </if>
+        <if test="categoryType != null">
+            and category_type = #{categoryType}
+        </if>
+        <if test="isDeleted != null">
+            and is_deleted = #{isDeleted}
+        </if>
+    </select>
+
+
+
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from topic_category
         <where>
             <if test="id != null">
                 and id = #{id}
@@ -48,11 +75,11 @@
             <if test="createdTime != null">
                 and created_time = #{createdTime}
             </if>
-            <if test="updatedBy != null and updateBy != ''">
-                and updated_by = #{updateBy}
+            <if test="updatedBy != null and updatedBy != ''">
+                and updated_by = #{updatedBy}
             </if>
             <if test="updatedTime != null">
-                and updated_time = #{updateTime}
+                and updated_time = #{updatedTime}
             </if>
             <if test="isDeleted != null">
                 and is_deleted = #{isDeleted}
@@ -60,11 +87,67 @@
         </where>
     </select>
 
-    <select id="queryTopicCount" resultType="java.lang.Integer">
-        select count(distinct subject_id)
-        from topic_mapping a,
-             topic_label b
-        where a.label_id = b.id
-          and b.category_id = #{id}
-    </select>
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into topic_category(category_name,category_type,image_url,parent_id,created_by,created_time,updated_by,updated_time,is_deleted)
+        values (#{categoryName},#{categoryType},#{imageUrl},#{parentId},#{createdBy},now(),#{updatedBy},now(),0)
+    </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into topic_category(category_namecategory_typeimage_urlparent_idcreated_bycreated_timeupdated_byupdated_timeis_deleted)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.categoryName}#{entity.categoryType}#{entity.imageUrl}#{entity.parentId}#{entity.createdBy}#{entity.createdTime}#{entity.updatedBy}#{entity.updatedTime}#{entity.isDeleted})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into topic_category(category_namecategory_typeimage_urlparent_idcreated_bycreated_timeupdated_byupdated_timeis_deleted)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.categoryName}#{entity.categoryType}#{entity.imageUrl}#{entity.parentId}#{entity.createdBy}#{entity.createdTime}#{entity.updatedBy}#{entity.updatedTime}#{entity.isDeleted})
+        </foreach>
+        on duplicate key update
+category_name = values(category_name)category_type = values(category_type)image_url = values(image_url)parent_id = values(parent_id)created_by = values(created_by)created_time = values(created_time)updated_by = values(updated_by)updated_time = values(updated_time)is_deleted = values(is_deleted)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update topic_category
+        <set>
+            <if test="categoryName != null and categoryName != ''">
+                category_name = #{categoryName},
+            </if>
+            <if test="categoryType != null">
+                category_type = #{categoryType},
+            </if>
+            <if test="imageUrl != null and imageUrl != ''">
+                image_url = #{imageUrl},
+            </if>
+            <if test="parentId != null">
+                parent_id = #{parentId},
+            </if>
+            <if test="createdBy != null and createdBy != ''">
+                created_by = #{createdBy},
+            </if>
+            <if test="updatedBy != null and updatedBy != ''">
+                updated_by = #{updatedBy},
+            </if>
+            updated_time = now(),
+            <if test="updatedTime != null">
+                updated_time = #{updatedTime},
+            </if>
+            <if test="isDeleted != null">
+                is_deleted = #{isDeleted},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from topic_category where id = #{id}
+    </delete>
+
 </mapper>
+

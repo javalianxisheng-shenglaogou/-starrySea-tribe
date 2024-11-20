@@ -1,21 +1,16 @@
 package com.bytemyth.topic.infra.basic.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
 import com.bytemyth.topic.infra.basic.entity.TopicCategory;
 
 import java.util.List;
 
 /**
-* @author LittleBear
-* @description 针对表【topic_category(题目分类)】的数据库操作Service
-* @createDate 2024-11-05 18:33:40
-*/
-public interface TopicCategoryService extends IService<TopicCategory> {
-
-    /**
-     * 插入单条数据
-     */
-    TopicCategory insert(TopicCategory topicCategory);
+ * 题目分类(TopicCategory)表服务接口
+ *
+ * @author makejava
+ * @since 2024-11-06 10:28:06
+ */
+public interface TopicCategoryService {
 
     /**
      * 通过ID查询单条数据
@@ -26,17 +21,31 @@ public interface TopicCategoryService extends IService<TopicCategory> {
     TopicCategory queryById(Long id);
 
     /**
+     * 新增数据
+     *
+     * @param topicCategory 实例对象
+     * @return 实例对象
+     */
+    TopicCategory insert(TopicCategory topicCategory);
+
+    /**
      * 修改数据
      *
      * @param topicCategory 实例对象
      * @return 实例对象
      */
+    void update(TopicCategory topicCategory);
 
-    boolean deleteById(Long id);
+    /**
+     * 通过主键删除数据
+     *
+     * @param id 主键
+     * @return 是否成功
+     */
+    void deleteById(Long id);
 
-    int update(TopicCategory topicCategory);
+    TopicCategory queryByCategoryName(TopicCategory topicCategory);
 
-    List<TopicCategory> queryTopic(TopicCategory topicCategory);
+    List<TopicCategory> query(TopicCategory topicCategory);
 
-    Integer queryTopicCount(Long id);
 }
