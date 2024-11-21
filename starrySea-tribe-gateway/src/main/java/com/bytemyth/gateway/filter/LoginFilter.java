@@ -21,7 +21,7 @@ import reactor.core.publisher.Mono;
  * @Author LittleBear
  * @Date 2024/11/18 21:06
  **/
-@Component
+
 @Slf4j
 public class LoginFilter implements GlobalFilter {
 

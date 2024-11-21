@@ -47,7 +47,6 @@ public class ReceiveTextMsgHandler implements WxChatMsgHandler {
                 "  <MsgType><![CDATA[text]]></MsgType>\n" +
                 "  <Content><![CDATA[" + numContent + "]]></Content>\n" +
                 "</xml>";
-
         return replyContent;
     }
 

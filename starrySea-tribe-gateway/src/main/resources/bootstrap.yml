@@ -1,6 +1,6 @@
 spring:
   application:
-    name: jc-club-gateway-dev
+    name: starrySea-tribe-gateway-dev
   profiles:
     active: dev
   cloud:

@@ -5,12 +5,6 @@ import lombok.extern.slf4j.Slf4j;
 import java.security.MessageDigest;
 import java.util.Arrays;
 
-/**
- * sha1生成签名工具
- *
- * @author: ChickenWing
- * @date: 2023/11/5
- */
 @Slf4j
 public class SHA1 {
 

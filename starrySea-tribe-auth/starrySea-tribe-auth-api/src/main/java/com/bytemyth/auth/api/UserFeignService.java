@@ -17,7 +17,7 @@ import java.util.List;
  * @Author LittleBear
  * @Date 2024/11/20 18:34
  **/
-@FeignClient("jc-club-auth-dev")
+@FeignClient("starrySea-tribe-auth-dev")
 public interface UserFeignService {
 
     @RequestMapping("/user/getUserInfo")

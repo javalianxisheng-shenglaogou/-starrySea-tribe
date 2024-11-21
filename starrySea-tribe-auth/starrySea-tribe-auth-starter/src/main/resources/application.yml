@@ -2,10 +2,10 @@ server:
   port: 3011
 spring:
   datasource:
-    username: admin
-    password: 123456
+    username: root
+    password: blake621
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://112.124.50.6:3306/starrySea?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://124.221.56.157:3306/starrySea?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false
     type: com.alibaba.druid.pool.DruidDataSource
     druid:
       initial-size: 20
@@ -28,13 +28,13 @@ spring:
           enabled: true
   redis:
     # Redis数据库索引（默认为0）
-    database: 1
+    database: 0
     # Redis服务器地址
-    host: 112.124.50.6
+    host: 124.221.56.157
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
-    password: 123456
+    password: 123
     # 连接超时时间
     timeout: 2s
     lettuce:

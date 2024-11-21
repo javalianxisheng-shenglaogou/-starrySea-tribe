@@ -75,7 +75,7 @@ public class TopicController {
      * @param: topicInfoDTO
      * @return: Result
      */
-    @PostMapping("getTopicPage")
+    @PostMapping("/getSubjectPage")
     public Result<PageResult<TopicInfoDTO>> getTopicPage(@RequestBody TopicInfoDTO topicInfoDTO) {
         try {
             Preconditions.checkNotNull(topicInfoDTO.getPageNo(),"分页页码不能为空");
@@ -100,7 +100,7 @@ public class TopicController {
      * @return: Result
      */
 
-    @PostMapping("/queryTopictInfo")
+    @PostMapping("/querySubjectInfo")
     public Result queryTopicInfo(@RequestBody TopicInfoDTO topicInfoDTO){
         try {
             Preconditions.checkNotNull(topicInfoDTO.getId(),"题目id不能为空");

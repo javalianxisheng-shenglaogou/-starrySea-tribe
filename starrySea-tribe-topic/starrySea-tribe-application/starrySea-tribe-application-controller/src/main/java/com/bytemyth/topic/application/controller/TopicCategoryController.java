@@ -60,7 +60,7 @@ public class TopicCategoryController {
      * @return: Result
      */
 
-    @PostMapping("/queryTopicCategory")
+    @PostMapping("/queryPrimaryCategory")
     public Result query(@RequestBody TopicCategoryDTO topicCategoryDTO){
         try {
             TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
@@ -78,7 +78,7 @@ public class TopicCategoryController {
      * @return: Result
      */
 
-    @PostMapping("/querySecondTopicCategory")
+    @PostMapping("/queryCategoryByPrimary")
     public Result querySecond(@RequestBody TopicCategoryDTO topicCategoryDTO){
         try {
             TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
@@ -101,7 +101,7 @@ public class TopicCategoryController {
      * @return: Result
      */
 
-    @PostMapping("/updateTopicCategory")
+    @PostMapping("/update")
     public Result update(@RequestBody TopicCategoryDTO topicCategoryDTO){
         try {
             TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
@@ -119,7 +119,7 @@ public class TopicCategoryController {
      * @return: Result
      */
 
-    @PostMapping("deleteTopicCategory")
+    @PostMapping("/delete")
     public Result delete(@RequestBody TopicCategoryDTO topicCategoryDTO){
         try {
             topicCategoryDomainService.deleteById(topicCategoryDTO.getId());

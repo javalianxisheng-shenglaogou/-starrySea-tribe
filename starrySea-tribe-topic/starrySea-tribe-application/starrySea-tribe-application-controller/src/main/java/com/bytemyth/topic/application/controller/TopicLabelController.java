@@ -65,7 +65,7 @@ public class TopicLabelController {
      * @return: Result
      */
 
-    @PostMapping("/queryTopicCategory")
+    @PostMapping("/queryLabelByCategoryId")
     public Result queryTopicCategory(@RequestBody TopicLabelDTO topicLabelDTO) {
         try {
             Long categoryId = Long.parseLong(topicLabelDTO.getCategoryId());

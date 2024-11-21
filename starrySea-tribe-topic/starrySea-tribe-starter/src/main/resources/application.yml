@@ -1,11 +1,11 @@
 server:
-  port: 3000
+  port: 3010
 spring:
   datasource:
-    username: admin
-    password: 123456
+    username: root
+    password: blake621
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://112.124.50.6:3306/starrySea?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://124.221.56.157:3306/starrySea?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false
     type: com.alibaba.druid.pool.DruidDataSource
     druid:
       initial-size: 20

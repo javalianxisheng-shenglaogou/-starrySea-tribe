@@ -32,7 +32,7 @@ public class CallBackController {
         log.info("get验签请求参数：signature:{}，timestamp:{}，nonce:{}，echostr:{}",
                 signature, timestamp, nonce, echostr);
         String shaStr = SHA1.getSHA1(token, timestamp, nonce, "");
-        if (signature.equals(shaStr)) {
+        if(signature.equals(shaStr)) {
             return echostr;
         }
         return "unknown";
