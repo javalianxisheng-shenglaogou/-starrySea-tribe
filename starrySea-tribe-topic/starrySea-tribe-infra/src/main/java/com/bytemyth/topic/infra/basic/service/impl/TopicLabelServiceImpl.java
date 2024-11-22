@@ -79,4 +79,9 @@ public class TopicLabelServiceImpl implements TopicLabelService {
     public List<TopicLabel> queryByCategoryId(Long categoryId) {
         return topicLabelDao.queryByCategoryId(categoryId);
     }
+
+    @Override
+    public List<TopicLabel> queryByIdBatch(List<Long> labelIdList) {
+        return topicLabelDao.queryByIdBatch(labelIdList);
+    }
 }

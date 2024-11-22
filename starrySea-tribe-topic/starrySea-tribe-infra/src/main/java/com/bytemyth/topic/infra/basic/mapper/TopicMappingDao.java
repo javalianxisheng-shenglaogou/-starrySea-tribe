@@ -68,6 +68,6 @@ public interface TopicMappingDao {
      */
     int deleteById(Long id);
 
-    List<Long> queryBySubjectId(Long subjectId);
+    List<TopicMapping> queryBySubjectId(Long subjectId);
 }
 

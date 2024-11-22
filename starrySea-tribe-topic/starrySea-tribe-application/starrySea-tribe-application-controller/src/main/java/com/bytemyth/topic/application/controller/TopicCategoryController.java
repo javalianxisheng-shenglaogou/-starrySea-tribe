@@ -90,9 +90,23 @@ public class TopicCategoryController {
         }
     }
 
+    /**
+     * @Description: 查询分类及标签一次性
+     * @param: TopicCategoryDTO
+     * @return: Result<List<TopicCategoryDTO>>
+     */
+
     @PostMapping("queryCategoryAndLabel")
-    public Result queryCategoryAndLabel(@RequestBody TopicCategoryDTO topicCategoryDTO){
-        return Result.ok();
+    public Result<List<TopicCategoryDTO>> queryCategoryAndLabel(@RequestBody TopicCategoryDTO topicCategoryDTO){
+        try {
+            Preconditions.checkNotNull(topicCategoryDTO.getId(),"分类id不能为空");
+            TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
+            List<TopicCategoryBo> topicCategoryBoList=topicCategoryDomainService.queryCategoryAndLabel(topicCategoryBo);
+            return Result.ok(TopicCategoryDTOConverter.INSTANCE.convertCategoryListToCategoryDTOList(topicCategoryBoList));
+        } catch (Exception e) {
+            log.error("TopicCategoryController.queryCategoryAndLabel.error:{}", e.getMessage(), e);
+            return Result.fail("查询失败");
+        }
     }
 
     /**

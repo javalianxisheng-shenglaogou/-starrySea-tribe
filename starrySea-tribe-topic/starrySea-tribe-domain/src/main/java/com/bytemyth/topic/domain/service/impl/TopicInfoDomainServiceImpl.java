@@ -99,7 +99,11 @@ public class TopicInfoDomainServiceImpl implements TopicInfoDomainService {
         TopicTypeHandler handler = topicTypeHandlerFactory.getHandler(topicInfo.getSubjectType());
         TopicInfoBo query = handler.query(topicInfo);
 
-        List<Long> labelName=topicMappingService.queryBySubjectId(query.getId());
+        List<TopicMapping> topicMappings = topicMappingService.queryBySubjectId(query.getId());
+        List<Long> labelName=new LinkedList<>();
+        for (TopicMapping topicMapping : topicMappings) {
+            labelName.add(topicMapping.getLabelId());
+        }
         query.setLabelName(labelName);
 
         List<TopicInfoBo> topicInfoBoList = new LinkedList<>();

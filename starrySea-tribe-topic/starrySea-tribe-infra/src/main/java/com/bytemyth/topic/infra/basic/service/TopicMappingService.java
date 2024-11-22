@@ -46,6 +46,6 @@ public interface TopicMappingService {
 
     void insertBatch(List<TopicMapping> topicMappings);
 
-    List<Long> queryBySubjectId(Long id);
+    List<TopicMapping> queryBySubjectId(Long id);
 
 }

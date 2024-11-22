@@ -16,4 +16,6 @@ public interface TopicCategoryDomainService {
 
     void deleteById(Long id);
 
+    List<TopicCategoryBo> queryCategoryAndLabel(TopicCategoryBo topicCategoryBo);
+
 }

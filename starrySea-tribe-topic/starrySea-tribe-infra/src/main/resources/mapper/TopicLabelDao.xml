@@ -36,6 +36,15 @@ id,label_name,sort_num,category_id,created_by,created_time,updated_by,updated_ti
           and is_deleted=0;
     </select>
 
+    <select id="queryByIdBatch" resultMap="TopicLabelMap">
+        select
+            id,label_name,sort_num,category_id,created_by,created_time,updated_by,updated_time,is_deleted
+        from topic_label
+        where id in
+        <foreach open="(" close=")" collection="list" item="id" separator=",">
+            #{id}
+        </foreach>
+    </select>
     <!--统计总行数-->
     <select id="count" resultType="java.lang.Long">
         select count(1)
