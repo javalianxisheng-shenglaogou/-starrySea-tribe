@@ -19,6 +19,8 @@ public class CallBackController {
 
     private static final String token = "bytemyth";
 
+    //加密u1F7Wq67KqSq5UWiBMhKYK2GqakuEE59oilJDUYrvdA
+
     @Resource
     private WxChatMsgFactory wxChatMsgFactory;
     /**

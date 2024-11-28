@@ -90,9 +90,16 @@ public class TopicCategoryController {
         }
     }
 
-    @PostMapping("queryCategoryAndLabel")
+    @PostMapping("/queryCategoryAndLabel")
     public Result queryCategoryAndLabel(@RequestBody TopicCategoryDTO topicCategoryDTO){
-        return Result.ok();
+        try {
+            TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
+            List<TopicCategoryBo> topicCategoryBoList=topicCategoryDomainService.query(topicCategoryBo);
+            return Result.ok(TopicCategoryDTOConverter.INSTANCE.convertCategoryListToCategoryDTOList(topicCategoryBoList));
+        } catch (Exception e) {
+            log.error("TopicCategoryController.queryTopicCategory.error:{}", e.getMessage(), e);
+            return Result.fail("查询失败");
+        }
     }
 
     /**

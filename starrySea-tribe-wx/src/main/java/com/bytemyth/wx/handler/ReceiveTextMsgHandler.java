@@ -27,7 +27,7 @@ public class ReceiveTextMsgHandler implements WxChatMsgHandler {
 
     @Override
     public String dealMsg(Map<String, String> messageMap) {
-        log.info("接收到文本消息事件");
+        log.info("接收到验证码消息事件");
         String content = messageMap.get("Content");
         if (!KEY_WORD.equals(content)) {
             return "";
