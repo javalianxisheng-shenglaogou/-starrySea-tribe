@@ -17,6 +17,7 @@ import com.bytemyth.topic.domain.entity.TopicCategoryBo;
 import com.bytemyth.topic.domain.entity.TopicInfoBo;
 import com.bytemyth.topic.domain.service.TopicInfoDomainService;
 import com.bytemyth.topic.infra.basic.entity.TopicInfo;
+import com.bytemyth.topic.infra.basic.entity.TopicInfoEs;
 import com.google.common.base.Preconditions;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -113,6 +114,28 @@ public class TopicController {
         } catch (Exception e) {
             log.error("TopicController.queryTopicInfo.error:{}",e.getMessage(),e);
             return Result.fail("查询题目详情失败");
+        }
+    }
+
+
+    /**
+     * @Description: 全文检索
+     * @param: TopicInfoDTO
+     * @return: Result<PageResult<TopicInfoEs>>
+     */
+
+    @PostMapping("/getTopicPageBySearch")
+    public Result<PageResult<TopicInfoEs>> getTopicPageBySearch(@RequestBody TopicInfoDTO topicInfoDTO){
+        try {
+            Preconditions.checkArgument(!StringUtils.isBlank(topicInfoDTO.getKeyWord()),"关键词不能为空");
+            TopicInfoBo topicInfoBo = TopicInfoDTOConverter.INSTANCE.covertDTOToBo(topicInfoDTO);
+            topicInfoBo.setPageNo(topicInfoDTO.getPageNo());
+            topicInfoBo.setPageSize(topicInfoDTO.getPageSize());
+            PageResult<TopicInfoEs> pageResult=topicInfoDomainService.getTopicPageBySearch(topicInfoBo);
+            return Result.ok(pageResult);
+        } catch (Exception e) {
+            log.error("TopicController.getTopicPageBySearch.error:{}",e.getMessage(),e);
+            return Result.fail("全文检索失败");
         }
     }
 }

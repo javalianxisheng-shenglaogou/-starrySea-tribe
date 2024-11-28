@@ -54,14 +54,36 @@ public class TopicCategoryController {
         }
     }
 
-    /**
-     * @Description: 查询一级分类
-     * @param: topicCategoryDTO
-     * @return: Result
-     */
+    /*
+     * 查询分类列表
+     *
+     * @Param [com.bytemyth.topic.application.dto.TopicCategoryDTO]
+     * @Return Result<List<TopicCategoryDTO>>
+     * @Author LittleBear
+     * @Date 2024/11/6 0:59
+     **/
+    @PostMapping("/queryTopicCategory")
+    public Result<List<TopicCategoryDTO>> queryTopicCategory(@RequestBody TopicCategoryDTO topicCategoryDTO){
+        try {
+            TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
+            List<TopicCategoryBo> topicCategoryBoList=topicCategoryDomainService.query(topicCategoryBo);
+            return Result.ok(TopicCategoryDTOConverter.INSTANCE.convertCategoryListToCategoryDTOList(topicCategoryBoList));
+        } catch (Exception e) {
+            log.error("TopicCategoryController.queryTopicCategory.error:{}", e.getMessage(), e);
+            return Result.fail("查询失败");
+        }
+    }
 
-    @PostMapping("/queryPrimaryCategory")
-    public Result query(@RequestBody TopicCategoryDTO topicCategoryDTO){
+    /*
+     * 查询二级分类列表
+     *
+     * @Param [com.bytemyth.topic.application.dto.TopicCategoryDTO]
+     * @Return Result<List<TopicCategoryDTO>>
+     * @Author LittleBear
+     * @Date 2024/11/7 11:45
+     **/
+    @PostMapping("/querySecondTopicCategory")
+    public Result<List<TopicCategoryDTO>> querySecondTopicCategory(@RequestBody TopicCategoryDTO topicCategoryDTO){
         try {
             TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
             List<TopicCategoryBo> topicCategoryBoList=topicCategoryDomainService.query(topicCategoryBo);
@@ -73,43 +95,34 @@ public class TopicCategoryController {
     }
 
     /**
-     * @Description: 查询二级分类
-     * @param: topicCategoryDTO
-     * @return: Result
+     * @Description: 查询分类及标签一次性
+     * @param: TopicCategoryDTO
+     * @return: Result<List<TopicCategoryDTO>>
      */
 
-    @PostMapping("/queryCategoryByPrimary")
-    public Result querySecond(@RequestBody TopicCategoryDTO topicCategoryDTO){
+    @PostMapping("queryCategoryAndLabel")
+    public Result<List<TopicCategoryDTO>> queryCategoryAndLabel(@RequestBody TopicCategoryDTO topicCategoryDTO){
         try {
+            Preconditions.checkNotNull(topicCategoryDTO.getId(),"分类id不能为空");
             TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
-            List<TopicCategoryBo> topicCategoryBoList=topicCategoryDomainService.query(topicCategoryBo);
+            List<TopicCategoryBo> topicCategoryBoList=topicCategoryDomainService.queryCategoryAndLabel(topicCategoryBo);
             return Result.ok(TopicCategoryDTOConverter.INSTANCE.convertCategoryListToCategoryDTOList(topicCategoryBoList));
         } catch (Exception e) {
-            log.error("TopicCategoryController.queryTopicCategory.error:{}", e.getMessage(), e);
+            log.error("TopicCategoryController.queryCategoryAndLabel.error:{}", e.getMessage(), e);
             return Result.fail("查询失败");
         }
     }
 
-    @PostMapping("/queryCategoryAndLabel")
-    public Result queryCategoryAndLabel(@RequestBody TopicCategoryDTO topicCategoryDTO){
-        try {
-            TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
-            List<TopicCategoryBo> topicCategoryBoList=topicCategoryDomainService.query(topicCategoryBo);
-            return Result.ok(TopicCategoryDTOConverter.INSTANCE.convertCategoryListToCategoryDTOList(topicCategoryBoList));
-        } catch (Exception e) {
-            log.error("TopicCategoryController.queryTopicCategory.error:{}", e.getMessage(), e);
-            return Result.fail("查询失败");
-        }
-    }
-
-    /**
-     * @Description: 更新分类
-     * @param: topicCategoryDTO
-     * @return: Result
-     */
-
-    @PostMapping("/update")
-    public Result update(@RequestBody TopicCategoryDTO topicCategoryDTO){
+    /*
+     * 更新分类信息
+     *
+     * @Param [com.bytemyth.topic.application.dto.TopicCategoryDTO]
+     * @Return Result<Boolean>
+     * @Author LittleBear
+     * @Date 2024/11/7 16:44
+     **/
+    @PostMapping("/updateTopicCategory")
+    public Result<Boolean> updateTopicCategory(@RequestBody TopicCategoryDTO topicCategoryDTO){
         try {
             TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
             topicCategoryDomainService.update(topicCategoryBo);
@@ -120,14 +133,16 @@ public class TopicCategoryController {
         }
     }
 
-    /**
-     * @Description: 删除分类
-     * @param: topicCategoryDTO
-     * @return: Result
-     */
-
-    @PostMapping("/delete")
-    public Result delete(@RequestBody TopicCategoryDTO topicCategoryDTO){
+    /*
+     *删除分类信息
+     *
+     * @Param [com.bytemyth.topic.application.dto.TopicCategoryDTO]
+     * @Return Result<Boolean>
+     * @Author LittleBear
+     * @Date 2024/11/7 16:44
+     **/
+    @PostMapping("/deleteTopicCategory")
+    public Result<Boolean> deleteTopicCategory(@RequestBody TopicCategoryDTO topicCategoryDTO){
         try {
             topicCategoryDomainService.deleteById(topicCategoryDTO.getId());
             return Result.ok();

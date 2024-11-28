@@ -25,7 +25,7 @@ import java.util.List;
  */
 
 @RestController
-@RequestMapping("/subject/label")
+@RequestMapping("topic/label")
 @Slf4j
 public class TopicLabelController {
 
@@ -65,7 +65,7 @@ public class TopicLabelController {
      * @return: Result
      */
 
-    @PostMapping("/queryLabelByCategoryId")
+    @PostMapping("/queryTopicCategory")
     public Result queryTopicCategory(@RequestBody TopicLabelDTO topicLabelDTO) {
         try {
             Long categoryId = Long.parseLong(topicLabelDTO.getCategoryId());

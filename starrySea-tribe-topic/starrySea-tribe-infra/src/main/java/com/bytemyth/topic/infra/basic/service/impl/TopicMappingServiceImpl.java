@@ -71,8 +71,8 @@ public class TopicMappingServiceImpl implements TopicMappingService {
     }
 
     @Override
-    public List<Long> queryBySubjectId(Long subjectId) {
-        List<Long> list = topicMappingDao.queryBySubjectId(subjectId);
+    public List<TopicMapping> queryBySubjectId(Long subjectId) {
+        List<TopicMapping> list = topicMappingDao.queryBySubjectId(subjectId);
         return list;
     }
 }

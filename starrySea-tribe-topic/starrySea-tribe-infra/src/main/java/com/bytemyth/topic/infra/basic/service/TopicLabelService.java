@@ -48,4 +48,6 @@ public interface TopicLabelService {
 
     List<TopicLabel> queryByCategoryId(Long categoryId);
 
+    List<TopicLabel> queryByIdBatch(List<Long> labelIdList);
+
 }

@@ -3,6 +3,7 @@ package com.bytemyth.topic.domain.entity;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * 题目分类(TopicCategory)实体类
@@ -32,6 +33,11 @@ public class TopicCategoryBo implements Serializable {
      * 父级id
      */
     private Long parentId;
+
+    /**
+     * 标签bo数量
+     */
+    private List<TopicLabelBo> labelBoList;
 
 }
 

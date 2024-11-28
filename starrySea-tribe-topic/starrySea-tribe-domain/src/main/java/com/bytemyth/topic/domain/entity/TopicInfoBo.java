@@ -69,5 +69,24 @@ public class TopicInfoBo extends PageInfo implements Serializable {
     private Long labelId;
 
     private List<Long> labelName;
+
+    private String keyWord;
+
+    /**
+     * @Description: 创建人昵称
+     */
+    private String createUser;
+
+    /**
+     * @Description: 创建人头像
+     */
+    private String createUserAvatar;
+
+    /**
+     * @Description: 题目数量
+     */
+    private Integer topicCount;
+
+
 }
 

@@ -21,7 +21,7 @@ import java.util.Map;
 public class TopicLabelServiceImpl implements TopicLabelService {
     @Resource
     private TopicLabelDao topicLabelDao;
-    @Resource
+    @Autowired
     private TopicCategoryServiceImpl topicCategoryService;
 
     /**
@@ -78,5 +78,10 @@ public class TopicLabelServiceImpl implements TopicLabelService {
     @Override
     public List<TopicLabel> queryByCategoryId(Long categoryId) {
         return topicLabelDao.queryByCategoryId(categoryId);
+    }
+
+    @Override
+    public List<TopicLabel> queryByIdBatch(List<Long> labelIdList) {
+        return topicLabelDao.queryByIdBatch(labelIdList);
     }
 }
