@@ -56,4 +56,11 @@ public class PageResult<T> {
             this.pageNo = pageNo;
         }
     }
+
+    public void setRecords(List<T> result) {
+        this.result = result;
+        if (result != null && result.size() > 0) {
+            setTotal(result.size());
+        }
+    }
 }

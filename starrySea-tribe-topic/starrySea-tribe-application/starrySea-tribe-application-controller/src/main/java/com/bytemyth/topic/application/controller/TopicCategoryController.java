@@ -2,16 +2,20 @@ package com.bytemyth.topic.application.controller;
 
 
 import com.bytemyth.topic.application.convert.TopicCategoryDTOConverter;
+import com.bytemyth.topic.application.convert.TopicLabelDTOConverter;
 import com.bytemyth.topic.application.dto.TopicCategoryDTO;
+import com.bytemyth.topic.application.dto.TopicLabelDTO;
 import com.bytemyth.topic.common.entity.Result;
 import com.bytemyth.topic.domain.entity.TopicCategoryBo;
 import com.bytemyth.topic.domain.service.TopicCategoryDomainService;
+import com.bytemyth.topic.infra.basic.entity.TopicCategory;
 import org.apache.commons.lang3.StringUtils;
 import com.google.common.base.Preconditions;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -106,7 +110,14 @@ public class TopicCategoryController {
             Preconditions.checkNotNull(topicCategoryDTO.getId(),"分类id不能为空");
             TopicCategoryBo topicCategoryBo = TopicCategoryDTOConverter.INSTANCE.convertBoToCategory(topicCategoryDTO);
             List<TopicCategoryBo> topicCategoryBoList=topicCategoryDomainService.queryCategoryAndLabel(topicCategoryBo);
-            return Result.ok(TopicCategoryDTOConverter.INSTANCE.convertCategoryListToCategoryDTOList(topicCategoryBoList));
+            List<TopicCategoryDTO> dtoList = new ArrayList<>();
+            topicCategoryBoList.forEach(bo ->{
+                TopicCategoryDTO dto = TopicCategoryDTOConverter.INSTANCE.convertCategoryToBo(bo);
+                List<TopicLabelDTO> labelDTOS = TopicLabelDTOConverter.INSTANCE.convertTopicLabelListToTopicLabelDTOList(bo.getLabelBoList());
+                dto.setLabelDTOList(labelDTOS);
+                dtoList.add(dto);
+            });
+            return Result.ok(dtoList);
         } catch (Exception e) {
             log.error("TopicCategoryController.queryCategoryAndLabel.error:{}", e.getMessage(), e);
             return Result.fail("查询失败");

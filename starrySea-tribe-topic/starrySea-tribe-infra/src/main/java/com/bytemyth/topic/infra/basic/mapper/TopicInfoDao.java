@@ -1,6 +1,7 @@
 package com.bytemyth.topic.infra.basic.mapper;
 
 import com.bytemyth.topic.infra.basic.entity.TopicInfo;
+import com.bytemyth.topic.infra.basic.entity.TopicLabel;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import java.util.List;
@@ -70,6 +71,8 @@ public interface TopicInfoDao {
      * @return 影响行数
      */
     int deleteById(Long id);
+
+
 
     List<TopicInfo> queryByCategoryAndByLabelAndDifficult(@Param("categoryId") Long categoryId,
                                                           @Param("labelId") Long labelId,

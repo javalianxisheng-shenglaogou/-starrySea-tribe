@@ -17,15 +17,43 @@
     <!--查询单个-->
     <select id="queryById" resultMap="TopicMappingMap">
         select
-idsubject_idcategory_idlabel_idcreated_bycreated_timeupdated_byupdated_timeis_deleted
+        id,subject_id,category_id,label_id,created_by,created_time,updated_by,updated_time,is_deleted
         from topic_mapping
         where id = #{id}
     </select>
 
-    <select id="queryBySubjectId" resultType="java.lang.Long">
+    <select id="queryBySubjectId" resultMap="TopicMappingMap">
         select id
         from topic_mapping
-        where subject_id=#{subjectId};
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="subjectId != null">
+                and subject_id = #{subjectId}
+            </if>
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
+            </if>
+            <if test="labelId != null">
+                and label_id = #{labelId}
+            </if>
+            <if test="createdBy != null and createdBy != ''">
+                and created_by = #{createdBy}
+            </if>
+            <if test="createdTime != null">
+                and created_time = #{createdTime}
+            </if>
+            <if test="updatedBy != null and updatedBy != ''">
+                and updated_by = #{updatedBy}
+            </if>
+            <if test="updatedTime != null">
+                and updated_time = #{updatedTime}
+            </if>
+            <if test="isDeleted != null">
+                and is_deleted = #{isDeleted}
+            </if>
+        </where>
     </select>
     <!--统计总行数-->
     <select id="count" resultType="java.lang.Long">

@@ -71,6 +71,16 @@ id,label_name,sort_num,category_id,created_by,created_time,updated_by,updated_ti
         </where>
     </select>
 
+    <select id="queryByIdBatch" resultMap="TopicLabelMap">
+        select
+        id,label_name,sort_num,category_id,created_by,created_time,updated_by,updated_time,is_deleted
+        from topic_label
+        where id in
+        <foreach open="(" close=")" collection="list" item="id" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
     <!--新增所有列-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">
         insert into topic_label(label_name,sort_num,category_id,created_by,created_time,updated_by,updated_time,is_deleted)

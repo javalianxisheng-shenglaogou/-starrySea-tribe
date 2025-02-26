@@ -31,19 +31,39 @@ id,category_name,category_type,image_url,parent_id,created_by,created_time,updat
     </select>
 
     <select id="query" resultMap="TopicCategoryMap">
-        select
-        id, category_name, category_type, image_url, parent_id, created_by, created_time, updated_by, updated_time, is_deleted
-        from topic_category
-        where 1=1
-        <if test="parentId != null">
-            and parent_id = #{parentId}
-        </if>
-        <if test="categoryType != null">
-            and category_type = #{categoryType}
-        </if>
-        <if test="isDeleted != null">
-            and is_deleted = #{isDeleted}
-        </if>
+        select * from topic_category
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="categoryName != null and categoryName != ''">
+                and category_name = #{categoryName}
+            </if>
+            <if test="categoryType != null">
+                and category_type = #{categoryType}
+            </if>
+            <if test="imageUrl != null and imageUrl != ''">
+                and image_url = #{imageUrl}
+            </if>
+            <if test="parentId != null">
+                and parent_id = #{parentId}
+            </if>
+            <if test="createdBy != null and createdBy != ''">
+                and created_by = #{createdBy}
+            </if>
+            <if test="createdTime != null">
+                and created_time = #{createdTime}
+            </if>
+            <if test="updatedBy != null and updatedBy != ''">
+                and updated_by = #{updatedBy}
+            </if>
+            <if test="updatedTime != null">
+                and updated_time = #{updatedTime}
+            </if>
+            <if test="isDeleted != null">
+                and is_deleted = #{isDeleted}
+            </if>
+        </where>
     </select>
 
 

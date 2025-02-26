@@ -3,6 +3,7 @@ package com.bytemyth.topic.application.dto;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * 题目分类(TopicCategory)实体类
@@ -32,5 +33,10 @@ public class TopicCategoryDTO implements Serializable {
      * 父级id
      */
     private Long parentId;
+
+    /**
+     * 标签信息
+     */
+    private List<TopicLabelDTO> labelDTOList;
 }
 

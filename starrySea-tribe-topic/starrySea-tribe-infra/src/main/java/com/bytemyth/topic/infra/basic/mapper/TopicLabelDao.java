@@ -76,5 +76,8 @@ public interface TopicLabelDao {
     TopicLabel queryByLabelName(TopicLabel topicLabel);
 
     List<TopicLabel> queryByCategoryId(Long categoryId);
+
+    List<TopicLabel> queryByIdBatch(List<Long> labelIdList);
+
 }
 
