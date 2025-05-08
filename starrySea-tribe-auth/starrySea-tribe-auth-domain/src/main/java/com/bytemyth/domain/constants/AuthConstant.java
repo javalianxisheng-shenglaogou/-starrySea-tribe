@@ -3,8 +3,8 @@ package com.bytemyth.domain.constants;
 /**
  * auth服务常量
  *
- * @author: ChickenWing
- * @date: 2023/11/3
+ * @author: LittleBear
+ * @date: 2024/11/3
  */
 public class AuthConstant {
 

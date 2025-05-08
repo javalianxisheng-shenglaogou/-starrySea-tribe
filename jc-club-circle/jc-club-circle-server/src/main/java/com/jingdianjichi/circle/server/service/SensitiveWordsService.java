@@ -9,7 +9,7 @@ import com.jingdianjichi.circle.server.entity.po.SensitiveWords;
  * 敏感词表 服务类
  * </p>
  *
- * @author ChickenWing
+ * @author LittleBear
  * @since 2024/05/17
  */
 public interface SensitiveWordsService extends IService<SensitiveWords> {

@@ -9,7 +9,7 @@ import com.jingdianjichi.circle.server.entity.po.ShareMessage;
  * 消息表 Mapper 接口
  * </p>
  *
- * @author ChickenWing
+ * @author LittleBear
  * @since 2024/05/18
  */
 public interface ShareMessageMapper extends BaseMapper<ShareMessage> {

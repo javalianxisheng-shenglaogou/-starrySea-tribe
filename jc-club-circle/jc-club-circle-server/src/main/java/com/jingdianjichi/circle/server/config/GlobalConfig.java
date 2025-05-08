@@ -15,8 +15,8 @@ import java.util.List;
 /**
  * mvc的全局处理
  *
- * @author: ChickenWing
- * @date: 2023/10/7
+ * @author: LittleBear
+ * @date: 2024/10/7
  */
 @Configuration
 public class GlobalConfig extends WebMvcConfigurationSupport {

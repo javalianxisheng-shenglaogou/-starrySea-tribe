@@ -3,7 +3,7 @@ server:
 spring:
   datasource:
     username: root
-    password: blake621
+    password: 123456
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://124.221.56.157:3306/starrySea?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false
     type: com.alibaba.druid.pool.DruidDataSource

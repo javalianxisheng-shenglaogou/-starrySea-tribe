@@ -10,7 +10,7 @@ import java.io.Serializable;
  * 圈子信息
  * </p>
  *
- * @author ChickenWing
+ * @author LittleBear
  * @since 2024/05/16
  */
 @Getter

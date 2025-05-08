@@ -7,8 +7,8 @@ import java.io.Serializable;
 /**
  * 权限dto
  * 
- * @author: ChickenWing
- * @date: 2023/11/3
+ * @author: LittleBear
+ * @date: 2024/11/3
  */
 @Data
 public class AuthPermissionDTO implements Serializable {

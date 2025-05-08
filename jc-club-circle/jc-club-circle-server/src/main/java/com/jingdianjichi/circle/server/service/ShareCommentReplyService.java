@@ -14,7 +14,7 @@ import java.util.List;
  * 评论及回复信息 服务类
  * </p>
  *
- * @author ChickenWing
+ * @author LittleBear
  * @since 2024/05/16
  */
 public interface ShareCommentReplyService extends IService<ShareCommentReply> {

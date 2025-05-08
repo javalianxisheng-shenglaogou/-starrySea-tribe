@@ -56,6 +56,11 @@
             <artifactId>starrySea-tribe-infra</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
+        <dependency>
+            <groupId>com.bytemyth</groupId>
+            <artifactId>starrySea-tribe-application-mq</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
     </dependencies>
 
     <dependencyManagement>

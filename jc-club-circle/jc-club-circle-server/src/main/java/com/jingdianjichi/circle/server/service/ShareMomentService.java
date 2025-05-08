@@ -13,7 +13,7 @@ import com.jingdianjichi.circle.server.entity.po.ShareMoment;
  * 动态信息 服务类
  * </p>
  *
- * @author ChickenWing
+ * @author LittleBear
  * @since 2024/05/16
  */
 public interface ShareMomentService extends IService<ShareMoment> {

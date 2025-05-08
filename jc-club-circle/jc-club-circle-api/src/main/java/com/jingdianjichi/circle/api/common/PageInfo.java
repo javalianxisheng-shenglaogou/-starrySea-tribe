@@ -3,8 +3,8 @@ package com.jingdianjichi.circle.api.common;
 /**
  * 分页请求实体
  *
- * @author: ChickenWing
- * @date: 2023/10/5
+ * @author: LittleBear
+ * @date: 2024/10/5
  */
 public class PageInfo {
 

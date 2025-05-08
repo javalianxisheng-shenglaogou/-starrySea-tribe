@@ -9,7 +9,7 @@ import com.jingdianjichi.circle.server.entity.po.ShareCircle;
  * 圈子信息 Mapper 接口
  * </p>
  *
- * @author ChickenWing
+ * @author LittleBear
  * @since 2024/05/16
  */
 public interface ShareCircleMapper extends BaseMapper<ShareCircle> {

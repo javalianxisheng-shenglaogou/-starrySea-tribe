@@ -9,7 +9,7 @@ import com.jingdianjichi.circle.server.entity.po.ShareCommentReply;
  * 评论及回复信息 Mapper 接口
  * </p>
  *
- * @author ChickenWing
+ * @author LittleBear
  * @since 2024/05/16
  */
 public interface ShareCommentReplyMapper extends BaseMapper<ShareCommentReply> {

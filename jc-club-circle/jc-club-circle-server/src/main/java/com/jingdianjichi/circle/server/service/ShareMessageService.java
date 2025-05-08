@@ -12,7 +12,7 @@ import com.jingdianjichi.circle.server.entity.po.ShareMessage;
  * 消息表 服务类
  * </p>
  *
- * @author ChickenWing
+ * @author LittleBear
  * @since 2024/05/18
  */
 public interface ShareMessageService extends IService<ShareMessage> {
